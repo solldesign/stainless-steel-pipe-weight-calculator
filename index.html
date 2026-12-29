@@ -3,118 +3,1371 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ASTM A554 &amp; A312 Stainless Steel Pipe &amp; Tube Weight Calculator | Sanon Inox Open Engineering Tool</title>
+  <title>ASTM A554 &amp; A312 Stainless Steel Pipe &amp; Tube Weight Calculator | Sanon Inox</title>
+  <meta name="description" content="Engineer-grade stainless steel welded pipe weight calculator with ID, mother coil slit strip width, BWG gauge conversion, 20'/40' GP length &amp; volume FCL load check, and BOM RFQ exporter by Sanon Inox.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://solldesign.github.io/stainless-steel-pipe-weight-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Stainless Steel Pipe &amp; Tube Weight Calculator (ASTM A554 &amp; A312)">
+  <meta property="og:description" content="Zero-dependency welded stainless steel pipe calculator with ID, coil strip width, BWG gauge, 20'/40' GP weight+volume FCL check, and open ASTM A554/A312 dataset.">
+  <meta property="og:url" content="https://solldesign.github.io/stainless-steel-pipe-weight-calculator/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.sanonsteel.com/#organization",
+        "name": "Sanon Inox (Guangdong Sanon Metal Products Co., Ltd.)",
+        "url": "https://www.sanonsteel.com/",
+        "email": "sales@sanonsteel.com",
+        "sameAs": [
+          "https://www.linkedin.com/company/sanonsteel/",
+          "https://www.facebook.com/sanonsteel/",
+          "https://www.pinterest.com/sanonsteel/"
+        ]
+      },
+      {
+        "@type": "WebApplication",
+        "name": "ASTM A554 & A312 Stainless Steel Pipe & Tube Weight Calculator",
+        "url": "https://solldesign.github.io/stainless-steel-pipe-weight-calculator/",
+        "applicationCategory": "EngineeringApplication",
+        "operatingSystem": "Any",
+        "isAccessibleForFree": true,
+        "license": "https://opensource.org/licenses/MIT",
+        "publisher": { "@id": "https://www.sanonsteel.com/#organization" }
+      },
+      {
+        "@type": "Dataset",
+        "name": "ASTM A554 & ASTM A312 Welded Stainless Steel Pipe Theoretical Weight & Strip Width Tables",
+        "description": "Machine-readable CSV and JSON datasets covering Round, Square, and Rectangular ASTM A554 tubes and ASME B36.19M / ASTM A312 Schedule 5S-80S pipes across grades 201, 304, 316, 316L, 430, 304L, 321, and 2205.",
+        "license": "https://opensource.org/licenses/MIT",
+        "creator": { "@id": "https://www.sanonsteel.com/#organization" }
+      }
+    ]
+  }
+  </script>
   <style>
-    :root { --bg:#f8fafc; --card:#ffffff; --primary:#1e3a5f; --accent:#d97706; --border:#cbd5e1; --text:#1e293b; --muted:#475569; }
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --surface-subtle: #F4F4F5;
+      --ink: #111111;
+      --ink-secondary: #52525B;
+      --ink-muted: #71717A;
+      --border: #E4E4E7;
+      --border-strong: #D4D4D8;
+      --accent: #0F4C81;
+      --accent-hover: #0B3A63;
+      --accent-soft: #EEF5FB;
+      --warn-bg: #FEF3C7;
+      --warn-ink: #92400E;
+      --ok-bg: #ECFDF5;
+      --ok-ink: #065F46;
+      --info-bg: #EFF6FF;
+      --info-ink: #1E40AF;
+      --radius-lg: 10px;
+      --radius-md: 6px;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    }
     * { box-sizing: border-box; }
-    body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
-    .wrap { max-width: 820px; margin: 36px auto; padding: 0 20px; }
-    header { margin-bottom: 24px; }
-    h1 { color: var(--primary); font-size: 1.75rem; margin: 0 0 8px; }
-    p.sub { color: var(--muted); margin: 0; font-size: 0.95rem; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 24px; margin-bottom: 20px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
-    label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--primary); margin-bottom: 6px; }
-    select, input { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem; }
-    .results { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--border); }
-    .kpi { background: #f1f5f9; border-left: 4px solid var(--primary); padding: 12px 14px; border-radius: 6px; }
-    .kpi span { display: block; font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-    .kpi strong { font-size: 1.35rem; color: var(--primary); }
-    footer { font-size: 0.85rem; color: var(--muted); text-align: center; margin-top: 28px; }
-    a { color: var(--primary); }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      background: var(--ink);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .topbar-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+      flex-wrap: wrap;
+    }
+    .topbar-links a { color: var(--ink-secondary); font-weight: 500; transition: color 150ms ease; }
+    .topbar-links a:hover { color: var(--ink); text-decoration: none; }
+    .topbar-links a.primary-link { color: var(--accent); font-weight: 600; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 32px 24px 64px; }
+
+    .hero { margin-bottom: 28px; max-width: 840px; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      color: var(--ink);
+    }
+    .hero p {
+      margin: 0;
+      color: var(--ink-secondary);
+      font-size: 0.96rem;
+      max-width: 70ch;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 920px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .panel-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin: 0;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 3px;
+      gap: 2px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 150ms ease;
+    }
+    .seg-btn:hover { color: var(--ink); }
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 16px;
+    }
+    @media (max-width: 560px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .unit-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+    .inline-chips {
+      display: inline-flex;
+      gap: 4px;
+    }
+    .chip-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 1px 6px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 120ms ease;
+    }
+    .chip-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+
+    input, select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+    input[type="number"] { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    input:hover, select:hover { border-color: #A1A1AA; }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.12);
+    }
+    .split-input {
+      display: grid;
+      grid-template-columns: 1fr 118px;
+      gap: 8px;
+    }
+
+    .actions-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: var(--radius-md);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 150ms ease;
+      text-decoration: none;
+    }
+    .btn:hover { text-decoration: none; }
+    .btn:active { transform: scale(0.99); }
+    .btn-primary { background: var(--accent); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--accent-hover); color: #FFFFFF; }
+    .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--border-strong); }
+    .btn-secondary:hover { border-color: var(--ink); background: var(--surface-subtle); color: var(--ink); }
+    .btn-sm { padding: 6px 11px; font-size: 0.8rem; }
+
+    .kpi-primary {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .kpi-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .kpi-sub {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+      margin-top: 4px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .kpi-mini {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+    }
+    .kpi-mini .val {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .kpi-mini .sub {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .logistics-box {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      margin-top: 14px;
+    }
+    .bar-track {
+      height: 8px;
+      background: var(--surface-subtle);
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 7px 0 6px;
+      border: 1px solid var(--border);
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 200ms ease;
+    }
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      gap: 8px;
+    }
+    .status-pill {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 7px 10px;
+      border-radius: var(--radius-md);
+      margin-top: 10px;
+      line-height: 1.4;
+    }
+    .status-ok { background: var(--ok-bg); color: var(--ok-ink); }
+    .status-warn { background: var(--warn-bg); color: var(--warn-ink); }
+    .status-info { background: var(--info-bg); color: var(--info-ink); }
+
+    .section { margin-bottom: 24px; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-md); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; text-align: left; }
+    th {
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      font-weight: 600;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink);
+      vertical-align: middle;
+    }
+    tr:last-child td { border-bottom: none; }
+    .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+    tbody tr.clickable { cursor: pointer; transition: background 120ms ease; }
+    tbody tr.clickable:hover { background: var(--accent-soft); }
+
+    .badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .badge-stock { background: var(--ok-bg); color: var(--ok-ink); }
+    .badge-custom { background: var(--surface-subtle); color: var(--ink-secondary); border: 1px solid var(--border-strong); }
+
+    .tab-bar {
+      display: flex;
+      gap: 4px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 10px 14px;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 150ms ease;
+    }
+    .tab-btn:hover { color: var(--ink); }
+    .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    .filter-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .filter-row input { max-width: 280px; }
+    .filter-row select { max-width: 190px; }
+    .hint { font-size: 0.8rem; color: var(--ink-muted); margin-left: auto; }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .formula-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      background: var(--bg);
+    }
+    .formula-card h3 { margin: 0 0 8px; font-size: 0.9rem; font-weight: 600; }
+    .formula-code {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      border-radius: 4px;
+      margin: 8px 0;
+      color: var(--accent);
+      overflow-x: auto;
+    }
+    .formula-card p { margin: 0; font-size: 0.83rem; color: var(--ink-secondary); }
+
+    .editorial-ref {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .editorial-ref h2 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+    .editorial-ref p {
+      margin: 0 0 10px;
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      max-width: 78ch;
+    }
+    .editorial-ref p:last-child { margin-bottom: 0; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.84rem;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: all 180ms ease;
+      z-index: 50;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 24px;
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+    }
+    @media (max-width: 760px) { footer { grid-template-columns: 1fr; } }
+    .footer-links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 16px;
+    }
+    .footer-links a { color: var(--ink-secondary); }
+    .footer-links a:hover { color: var(--accent); }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <h1>Stainless Steel Pipe &amp; Tube Theoretical Weight Calculator</h1>
-      <p class="sub">Open-source engineering utility for ASTM A554, ASTM A312, and EN 10296-2 welded stainless steel tubing.</p>
-    </header>
-    <div class="card">
-      <div class="grid">
-        <div>
-          <label for="shape">Profile Shape</label>
-          <select id="shape" onchange="toggleShape(); calc();">
-            <option value="round">Round Pipe / Tube</option>
-            <option value="rect">Square / Rectangular Tube</option>
-          </select>
-        </div>
-        <div>
-          <label for="grade">Stainless Steel Grade</label>
-          <select id="grade" onchange="calc()">
-            <option value="7.93">304 / 304L / 201 (7.93 g/cm³)</option>
-            <option value="7.98">316 / 316L (7.98 g/cm³)</option>
-            <option value="7.75">430 Ferritic (7.75 g/cm³)</option>
-          </select>
-        </div>
-        <div id="od-wrap">
-          <label for="od">Outer Diameter OD (mm)</label>
-          <input id="od" type="number" step="0.01" value="50.8" oninput="calc()">
-        </div>
-        <div id="a-wrap" style="display:none;">
-          <label for="sideA">Side A (mm)</label>
-          <input id="sideA" type="number" step="0.1" value="50" oninput="calc()">
-        </div>
-        <div id="b-wrap" style="display:none;">
-          <label for="sideB">Side B (mm)</label>
-          <input id="sideB" type="number" step="0.1" value="25" oninput="calc()">
-        </div>
-        <div>
-          <label for="wall">Wall Thickness t (mm)</label>
-          <input id="wall" type="number" step="0.05" value="1.5" oninput="calc()">
-        </div>
-        <div>
-          <label for="len">Piece Length (m)</label>
-          <input id="len" type="number" step="0.1" value="6.0" oninput="calc()">
-        </div>
-        <div>
-          <label for="qty">Quantity (pieces)</label>
-          <input id="qty" type="number" step="1" value="100" oninput="calc()">
-        </div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">SS</span>
+        <span>ASTM A554 / A312 Pipe Weight Calculator</span>
       </div>
-      <div class="results">
-        <div class="kpi"><span>Unit Weight</span><strong id="out-kgm">0.000 kg/m</strong></div>
-        <div class="kpi"><span>Imperial Weight</span><strong id="out-lbft">0.000 lb/ft</strong></div>
-        <div class="kpi"><span>Per Piece Weight</span><strong id="out-pc">0.00 kg</strong></div>
-        <div class="kpi"><span>Total Batch Weight</span><strong id="out-tot">0.00 kg</strong></div>
-      </div>
+      <nav class="topbar-links" aria-label="Utility links">
+        <a href="./astm-a554-weights.csv" download>A554 CSV</a>
+        <a href="./astm-a312-schedule-weights.csv" download>A312 CSV</a>
+        <a href="./grades-201-304-316l-430.json" download>Grades JSON</a>
+        <a href="https://github.com/solldesign/stainless-steel-pipe-weight-calculator" target="_blank" rel="noopener">GitHub Repo</a>
+        <a class="primary-link" href="https://www.sanonsteel.com/" target="_blank" rel="noopener">Sanon Inox &rarr;</a>
+      </nav>
     </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Open Engineering Tool &middot; ASTM A554 &middot; ASTM A312 &middot; EN 10296-2</div>
+      <h1>Welded Stainless Steel Pipe &amp; Tube Weight Calculator</h1>
+      <p>Calculate theoretical weights, inner diameter (ID), mother coil slit strip width, ASTM wall tolerance bands, and 20&rsquo;/40&rsquo; GP container weight &amp; volume payloads for <a href="https://www.sanonsteel.com/materials/round-stainless-steel-tubing/" target="_blank" rel="noopener">welded stainless steel pipes and tubes</a>. Maintained by <a href="https://www.sanonsteel.com/" target="_blank" rel="noopener">Sanon Inox</a>.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="panel">
+        <div class="panel-head">
+          <div class="seg-group" role="tablist" aria-label="Tube Profile">
+            <button class="seg-btn active" data-shape="round" onclick="setShape('round')">Round Pipe / Tube</button>
+            <button class="seg-btn" data-shape="square" onclick="setShape('square')">Square Tube</button>
+            <button class="seg-btn" data-shape="rect" onclick="setShape('rect')">Rectangular</button>
+          </div>
+          <div class="seg-group" role="group" aria-label="Unit System">
+            <button class="seg-btn active" data-unit="metric" onclick="setUnit('metric')">Metric (mm / m)</button>
+            <button class="seg-btn" data-unit="imperial" onclick="setUnit('imperial')">Imperial (in / ft)</button>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field full">
+            <label for="preset">Quick Standard Preset <span class="unit-tag">Auto-fills OD, Wall &amp; Standard</span></label>
+            <select id="preset" onchange="applyPreset()">
+              <option value="">-- Custom dimensions --</option>
+              <optgroup label="ASTM A554 Ornamental Round">
+                <option value="round,25.4,1.2,ASTM A554">1&quot; (25.4 mm OD) &times; 1.2 mm</option>
+                <option value="round,38.1,1.5,ASTM A554">1-1/2&quot; (38.1 mm OD) &times; 1.5 mm</option>
+                <option value="round,42.4,1.5,ASTM A554">42.4 mm Handrail OD &times; 1.5 mm</option>
+                <option value="round,48.3,2.0,ASTM A554">48.3 mm Structural OD &times; 2.0 mm</option>
+                <option value="round,50.8,1.5,ASTM A554">2&quot; (50.8 mm OD) &times; 1.5 mm</option>
+                <option value="round,63.5,2.0,ASTM A554">2-1/2&quot; (63.5 mm OD) &times; 2.0 mm</option>
+                <option value="round,76.2,2.0,ASTM A554">3&quot; (76.2 mm OD) &times; 2.0 mm</option>
+                <option value="round,101.6,2.0,ASTM A554">4&quot; (101.6 mm OD) &times; 2.0 mm</option>
+              </optgroup>
+              <optgroup label="ASTM A312 / ASME B36.19M Welded Pipe">
+                <option value="round,33.4,2.77,ASTM A312">NPS 1&quot; SCH 10S (33.4 &times; 2.77 mm)</option>
+                <option value="round,60.33,2.77,ASTM A312">NPS 2&quot; SCH 10S (60.33 &times; 2.77 mm)</option>
+                <option value="round,60.33,3.91,ASTM A312">NPS 2&quot; SCH 40S (60.33 &times; 3.91 mm)</option>
+                <option value="round,114.3,3.05,ASTM A312">NPS 4&quot; SCH 10S (114.3 &times; 3.05 mm)</option>
+                <option value="round,168.28,3.40,ASTM A312">NPS 6&quot; SCH 10S (168.28 &times; 3.40 mm)</option>
+              </optgroup>
+              <optgroup label="ASTM A554 Square &amp; Rectangular">
+                <option value="square,40,1.5,ASTM A554">40 &times; 40 &times; 1.5 mm Square</option>
+                <option value="square,50,2.0,ASTM A554">50 &times; 50 &times; 2.0 mm Square</option>
+                <option value="rect,50,25,1.5,ASTM A554">50 &times; 25 &times; 1.5 mm Rectangular</option>
+                <option value="rect,80,40,2.0,ASTM A554">80 &times; 40 &times; 2.0 mm Rectangular</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="grade">Stainless Steel Grade <span class="unit-tag" id="rho-tag">7.93 g/cm&sup3;</span></label>
+            <select id="grade" onchange="calc()">
+              <optgroup label="Stocked Grades (500 kg Standard MOQ)">
+                <option value="304" data-rho="7.93" data-avail="Stocked">304 (UNS S30400 / 1.4301) &mdash; 7.93</option>
+                <option value="316L" data-rho="7.98" data-avail="Stocked">316L (UNS S31603 / 1.4404) &mdash; 7.98</option>
+                <option value="316" data-rho="7.98" data-avail="Stocked">316 (UNS S31600 / 1.4401) &mdash; 7.98</option>
+                <option value="201" data-rho="7.93" data-avail="Stocked">201 (UNS S20100 / 1.4372) &mdash; 7.93</option>
+                <option value="430" data-rho="7.75" data-avail="Stocked">430 (UNS S43000 / 1.4016) &mdash; 7.75</option>
+              </optgroup>
+              <optgroup label="Custom Mill Order Grades">
+                <option value="304L" data-rho="7.93" data-avail="Custom">304L (UNS S30403 / 1.4307) &mdash; 7.93</option>
+                <option value="321" data-rho="7.92" data-avail="Custom">321 (UNS S32100 / 1.4541) &mdash; 7.92</option>
+                <option value="2205" data-rho="7.80" data-avail="Custom">2205 Duplex (UNS S32205) &mdash; 7.80</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="std">Manufacturing Standard <span class="unit-tag">Tolerance Sync</span></label>
+            <select id="std" onchange="syncStandard()">
+              <option value="ASTM A554">ASTM A554 (&plusmn;10% wall)</option>
+              <option value="ASTM A312">ASTM A312 (-12.5% min wall)</option>
+              <option value="EN 10296-2">EN 10296-2 (&plusmn;10% wall)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="finish">Surface Finish <span class="unit-tag">Included in RFQ</span></label>
+            <select id="finish">
+              <option value="#4 Satin (320#)">#4 Satin (320# Brushed)</option>
+              <option value="8K Mirror (600#)">8K Mirror (600# Polished)</option>
+              <option value="BA (Ra <= 0.10 um)">BA (Bright Annealed, Ra &le; 0.05&ndash;0.10 &mu;m)</option>
+              <option value="2B / Pickled Mill">2B / Pickled Mill Finish</option>
+              <option value="PVD Color Coated">PVD Color Coated</option>
+              <option value="Wood-Grain SS">Wood-Grain on Stainless Steel</option>
+            </select>
+          </div>
+
+          <div class="field" id="od-wrap">
+            <label for="od">Outer Diameter (OD) <span class="unit-tag dim-u">mm</span></label>
+            <input id="od" type="number" step="0.01" min="0.1" value="50.8" oninput="calc()">
+          </div>
+
+          <div class="field" id="a-wrap" style="display:none;">
+            <label for="sideA" id="labelA">Side A <span class="unit-tag dim-u">mm</span></label>
+            <input id="sideA" type="number" step="0.1" min="1" value="50" oninput="calc()">
+          </div>
+
+          <div class="field" id="b-wrap" style="display:none;">
+            <label for="sideB">Side B <span class="unit-tag dim-u">mm</span></label>
+            <input id="sideB" type="number" step="0.1" min="1" value="25" oninput="calc()">
+          </div>
+
+          <div class="field">
+            <label for="wall">Wall Thickness (t) <span class="unit-tag dim-u">mm</span></label>
+            <div class="split-input">
+              <input id="wall" type="number" step="0.05" min="0.1" value="1.5" oninput="document.getElementById('bwg').value=''; calc();">
+              <select id="bwg" aria-label="BWG Gauge Quick Fill" onchange="applyBwg()">
+                <option value="">BWG GA</option>
+                <option value="0.71">22 GA (0.71)</option>
+                <option value="0.89">20 GA (0.89)</option>
+                <option value="1.24">18 GA (1.24)</option>
+                <option value="1.65">16 GA (1.65)</option>
+                <option value="2.11">14 GA (2.11)</option>
+                <option value="2.77">12 GA (2.77)</option>
+                <option value="3.05">11 GA (3.05)</option>
+                <option value="3.40">10 GA (3.40)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="len">
+              <span>Piece Length <span class="unit-tag len-u">m</span></span>
+              <span class="inline-chips">
+                <button type="button" class="chip-btn" onclick="setQuickLen(5.8)">5.8m (20&rsquo;)</button>
+                <button type="button" class="chip-btn" onclick="setQuickLen(6.0)">6.0m (40&rsquo;)</button>
+              </span>
+            </label>
+            <input id="len" type="number" step="0.1" min="0.1" value="6.0" oninput="calc()">
+          </div>
+
+          <div class="field">
+            <label for="qty">Order Quantity <span class="unit-tag">pieces</span></label>
+            <input id="qty" type="number" step="1" min="1" value="100" oninput="calc()">
+          </div>
+        </div>
+
+        <div class="actions-row">
+          <button class="btn btn-primary" onclick="addToBom()">+ Add to BOM List</button>
+          <button class="btn btn-secondary" onclick="copyCurrentSpec()">Copy RFQ Spec</button>
+          <button class="btn btn-secondary" onclick="resetCalc()">Reset</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">Calculated Engineering Output</h2>
+          <span class="unit-tag" id="spec-summary">Round &middot; 304</span>
+        </div>
+
+        <div class="kpi-primary">
+          <div class="kpi-label">Total Batch Theoretical Weight</div>
+          <div class="kpi-value" id="out-tot-kg">0.00 kg</div>
+          <div class="kpi-sub" id="out-tot-mt">0.000 MT &middot; 0.0 lb</div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-mini">
+            <div class="kpi-label">Unit Weight</div>
+            <div class="val" id="out-kgm">0.000 kg/m</div>
+            <div class="sub" id="out-lbft">0.000 lb/ft</div>
+          </div>
+          <div class="kpi-mini">
+            <div class="kpi-label">Single Piece Weight</div>
+            <div class="val" id="out-pc">0.00 kg</div>
+            <div class="sub" id="out-pc-lb">0.00 lb / pc</div>
+          </div>
+          <div class="kpi-mini">
+            <div class="kpi-label" id="id-label">Inner Diameter (ID)</div>
+            <div class="val" id="out-id">0.00 mm</div>
+            <div class="sub">Fitting / spigot clearance</div>
+          </div>
+          <div class="kpi-mini">
+            <div class="kpi-label">Slit Coil Strip Width</div>
+            <div class="val" id="out-strip">0.0 mm</div>
+            <div class="sub">HF welded mother strip</div>
+          </div>
+          <div class="kpi-mini">
+            <div class="kpi-label">Tolerance Range (Batch)</div>
+            <div class="val" id="out-tol">0.0 &ndash; 0.0 kg</div>
+            <div class="sub" id="out-tol-note">ASTM A554 &plusmn;10% wall</div>
+          </div>
+          <div class="kpi-mini">
+            <div class="kpi-label">Est. Bundled Volume</div>
+            <div class="val" id="out-vol">0.00 m&sup3;</div>
+            <div class="sub" id="out-len-tot">600.0 m total length</div>
+          </div>
+        </div>
+
+        <div class="logistics-box">
+          <div class="meta-row">
+            <span id="fcl-title">40&rsquo; GP Container Load (Weight vs Volume)</span>
+            <strong id="out-fcl-pct">0.0%</strong>
+          </div>
+          <div class="bar-track"><div class="bar-fill" id="fcl-bar"></div></div>
+          <div class="meta-row">
+            <span id="out-max-pcs">Max ~0 pcs / container</span>
+            <span id="out-bottleneck">Weight-limited</span>
+          </div>
+          <div class="status-pill status-info" id="len-badge">6.0 m exceeds 20&rsquo; GP inner length (5.89 m) &mdash; use 40&rsquo; GP or cut to 5.8 m for 20&rsquo; GP.</div>
+          <div class="status-pill status-ok" id="moq-badge">Meets standard welded tubing MOQ (500 kg)</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel section" id="bom-section">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">Procurement Bill of Materials (BOM)</h2>
+          <span class="unit-tag" id="bom-totals">0 items &middot; 0.00 kg (0.000 MT) &middot; 0.00 m&sup3;</span>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-secondary btn-sm" onclick="copyBomRfq()">Copy BOM for RFQ</button>
+          <button class="btn btn-secondary btn-sm" onclick="exportBomCsv()">Export BOM CSV</button>
+          <a class="btn btn-primary btn-sm" href="https://www.sanonsteel.com/contact-us/" target="_blank" rel="noopener">Request Mill Quote &rarr;</a>
+          <button class="btn btn-secondary btn-sm" onclick="clearBom()">Clear</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Profile &amp; Size (mm)</th>
+              <th>Grade / Std</th>
+              <th>Finish</th>
+              <th class="num">Len (m)</th>
+              <th class="num">Qty</th>
+              <th class="num">kg/m</th>
+              <th class="num">Subtotal (kg)</th>
+              <th class="num">Action</th>
+            </tr>
+          </thead>
+          <tbody id="bom-body">
+            <tr><td colspan="8" style="text-align:center; color:var(--ink-muted); padding:20px;">No line items yet. Click <strong>+ Add to BOM List</strong> above to build a factory-quotable container RFQ.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel section">
+      <div class="tab-bar" role="tablist">
+        <button class="tab-btn active" onclick="openTab('tab-a554', this)">ASTM A554 Weight Table</button>
+        <button class="tab-btn" onclick="openTab('tab-a312', this)">ASTM A312 Schedule Table</button>
+        <button class="tab-btn" onclick="openTab('tab-grades', this)">Grades Matrix (Stocked &amp; Custom)</button>
+        <button class="tab-btn" onclick="openTab('tab-formulas', this)">Formulas &amp; Export Standards</button>
+      </div>
+
+      <div class="tab-pane active" id="tab-a554">
+        <div class="filter-row">
+          <select id="filter-a554-profile" onchange="renderA554()">
+            <option value="ALL">All Profiles</option>
+            <option value="Round">Round</option>
+            <option value="Square">Square</option>
+            <option value="Rectangular">Rectangular</option>
+          </select>
+          <input id="filter-a554-q" type="text" placeholder="Filter OD / size (e.g. 50.8, 40x40)..." oninput="renderA554()">
+          <span class="hint">Click any row to load into calculator</span>
+        </div>
+        <div class="table-wrap" style="max-height:420px; overflow-y:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Profile</th>
+                <th>Dimension (mm)</th>
+                <th class="num">Wall (mm)</th>
+                <th class="num">Strip Width (mm)</th>
+                <th class="num">304 (kg/m)</th>
+                <th class="num">316L (kg/m)</th>
+                <th class="num">430 (kg/m)</th>
+                <th class="num">6m 304 (kg)</th>
+              </tr>
+            </thead>
+            <tbody id="a554-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tab-pane" id="tab-a312">
+        <div class="filter-row">
+          <select id="filter-a312-sch" onchange="renderA312()">
+            <option value="ALL">All Schedules</option>
+            <option value="SCH 5S">SCH 5S</option>
+            <option value="SCH 10S">SCH 10S</option>
+            <option value="SCH 40S">SCH 40S</option>
+            <option value="SCH 80S">SCH 80S</option>
+          </select>
+          <input id="filter-a312-q" type="text" placeholder="Filter NPS or OD (e.g. 2&quot;, 114.3)..." oninput="renderA312()">
+          <span class="hint">Click any row to load into calculator</span>
+        </div>
+        <div class="table-wrap" style="max-height:420px; overflow-y:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>NPS</th>
+                <th class="num">OD (mm)</th>
+                <th>Schedule</th>
+                <th class="num">Wall (mm)</th>
+                <th class="num">ID (mm)</th>
+                <th class="num">304 (kg/m)</th>
+                <th class="num">316L (kg/m)</th>
+                <th class="num">6m 304 (kg)</th>
+              </tr>
+            </thead>
+            <tbody id="a312-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tab-pane" id="tab-grades">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Grade</th>
+                <th>Supply</th>
+                <th>UNS / EN</th>
+                <th class="num">Density</th>
+                <th>Cr / Ni / Mo (%)</th>
+                <th class="num">PREN</th>
+                <th>Coastal Suitability &amp; Typical Use</th>
+              </tr>
+            </thead>
+            <tbody id="grades-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tab-pane" id="tab-formulas">
+        <div class="formula-grid">
+          <div class="formula-card">
+            <h3>Round Welded Pipe &amp; Coil Strip</h3>
+            <div class="formula-code">W = (OD &minus; t) &times; t &times; &pi; &times; &rho; / 1000<br>ID = OD &minus; 2t &middot; Strip = (OD &minus; t) &times; &pi;</div>
+            <p>Exact shell weight and neutral-axis slit coil width for high-frequency welded round stainless steel tubing.</p>
+          </div>
+          <div class="formula-card">
+            <h3>Welded Square &amp; Rectangular Tube</h3>
+            <div class="formula-code">W = (2&times;(A + B) &minus; &pi;&times;t) &times; t &times; &rho; / 1000<br>Strip = 2&times;(A + B) &minus; &pi;&times;t</div>
+            <p>HF welded box sections are roll-formed from a round mother tube of circumference 2(A + B), matching actual mill strip consumption.</p>
+          </div>
+          <div class="formula-card">
+            <h3>Export Container &amp; Mill Baseline</h3>
+            <div class="formula-code">20&rsquo; GP: &le; 5.85 m &middot; 24 MT / 26 m&sup3;<br>40&rsquo; GP: &le; 12.0 m &middot; 26 MT / 54 m&sup3;</div>
+            <p>Standard 6.0 m tubes require 40&rsquo; GP/HQ containers; request 5.8 m cut length for 20&rsquo; GP shipments. Standard MOQ: 500 kg (EN 10204 3.1 MTC).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-ref">
+      <h2>Engineering Notes &amp; Export Sourcing Reference</h2>
+      <p>For wholesale distributors and architectural contractors sourcing <a href="https://www.sanonsteel.com/materials/round-stainless-steel-tubing/" target="_blank" rel="noopener">ASTM A554 welded stainless steel tubing</a> or <a href="https://www.sanonsteel.com/systems/frameless-glass-railing-system/" target="_blank" rel="noopener">modular non-welded glass railing systems</a>, verifying inner diameter (ID) clearance, coil strip weight, and 20&rsquo;/40&rsquo; GP container volume prevents costly jobsite misfits and dead-freight surcharges. In coastal projects within 5 km of saltwater, upgrading from 304 to molybdenum-bearing 316L is essential — see the <a href="https://www.sanonsteel.com/316-stainless-steel-faqs/" target="_blank" rel="noopener">316 &amp; 316L coastal corrosion engineering FAQs</a> for PREN and chloride thresholds.</p>
+      <p>Every production lot from <a href="https://www.sanonsteel.com/" target="_blank" rel="noopener">Sanon Inox</a> undergoes alloy PMI verification and <a href="https://www.sanonsteel.com/quality-assurance-testing/" target="_blank" rel="noopener">EN 10204 Type 3.1 Mill Test Certificate (MTC)</a> traceability under <a href="https://www.sanonsteel.com/certificates/" target="_blank" rel="noopener">ISO 9001 and CIDB certification</a>, packed in <a href="https://www.sanonsteel.com/packaging-export-logistics/" target="_blank" rel="noopener">ISPM 15 export crates for mixed-FCL container shipping</a>.</p>
+    </section>
+
     <footer>
-      Open MIT dataset &amp; technical tables maintained by
-      <a href="https://www.sanonsteel.com/materials/round-stainless-steel-tubing/?utm_source=github&utm_medium=pages&utm_campaign=pipe_calculator" target="_blank" rel="noopener">Sanon Inox (www.sanonsteel.com)</a>.
-      Standard welded tube reference: 6m default length, ASTM A554 / A312 / EN 10296-2.
+      <div>
+        <strong style="color:var(--ink);">Sanon Inox &mdash; Open Engineering Dataset (MIT License)</strong>
+        <p style="margin:6px 0 0;">Maintained by <a href="https://www.sanonsteel.com/" target="_blank" rel="noopener">Guangdong Sanon Metal Products Co., Ltd. (Sanon Inox)</a> — 25,000 m&sup2; welded stainless steel pipe mill in Foshan, China &amp; Vietnam liaison warehouse.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.sanonsteel.com/materials/round-stainless-steel-tubing/" target="_blank" rel="noopener">ASTM A554 Round Tubing</a>
+        <a href="https://www.sanonsteel.com/316-stainless-steel-faqs/" target="_blank" rel="noopener">316/316L Coastal FAQs</a>
+        <a href="https://www.sanonsteel.com/quality-assurance-testing/" target="_blank" rel="noopener">PMI &amp; EN 10204 3.1 QA</a>
+        <a href="https://www.sanonsteel.com/certificates/" target="_blank" rel="noopener">ISO 9001 &amp; CIDB Certs</a>
+        <a href="https://www.sanonsteel.com/packaging-export-logistics/" target="_blank" rel="noopener">ISPM 15 FCL Logistics</a>
+        <a href="https://www.sanonsteel.com/distributor/" target="_blank" rel="noopener">Distributor Program</a>
+      </div>
     </footer>
-  </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
   <script>
-    function toggleShape() {
-      const s = document.getElementById('shape').value;
-      document.getElementById('od-wrap').style.display = s === 'round' ? 'block' : 'none';
-      document.getElementById('a-wrap').style.display = s === 'rect' ? 'block' : 'none';
-      document.getElementById('b-wrap').style.display = s === 'rect' ? 'block' : 'none';
+    const A554_DATA = [{"Profile":"Round","Dimension_mm":"12.7","Wall_Thickness_mm":"0.8","Slit_Strip_Width_mm":"37.4","Weight_304_kg_per_m":"0.237","Weight_316L_kg_per_m":"0.239","Weight_430_kg_per_m":"0.232","Weight_6m_304_kg":"1.42","Weight_6m_316L_kg":"1.43","Weight_304_lb_per_ft":"0.159"},{"Profile":"Round","Dimension_mm":"12.7","Wall_Thickness_mm":"1","Slit_Strip_Width_mm":"36.8","Weight_304_kg_per_m":"0.291","Weight_316L_kg_per_m":"0.293","Weight_430_kg_per_m":"0.285","Weight_6m_304_kg":"1.75","Weight_6m_316L_kg":"1.76","Weight_304_lb_per_ft":"0.196"},{"Profile":"Round","Dimension_mm":"12.7","Wall_Thickness_mm":"1.2","Slit_Strip_Width_mm":"36.1","Weight_304_kg_per_m":"0.344","Weight_316L_kg_per_m":"0.346","Weight_430_kg_per_m":"0.336","Weight_6m_304_kg":"2.06","Weight_6m_316L_kg":"2.08","Weight_304_lb_per_ft":"0.231"},{"Profile":"Round","Dimension_mm":"12.7","Wall_Thickness_mm":"1.5","Slit_Strip_Width_mm":"35.2","Weight_304_kg_per_m":"0.419","Weight_316L_kg_per_m":"0.421","Weight_430_kg_per_m":"0.409","Weight_6m_304_kg":"2.51","Weight_6m_316L_kg":"2.53","Weight_304_lb_per_ft":"0.281"},{"Profile":"Round","Dimension_mm":"12.7","Wall_Thickness_mm":"2","Slit_Strip_Width_mm":"33.6","Weight_304_kg_per_m":"0.533","Weight_316L_kg_per_m":"0.536","Weight_430_kg_per_m":"0.521","Weight_6m_304_kg":"3.20","Weight_6m_316L_kg":"3.22","Weight_304_lb_per_ft":"0.358"},{"Profile":"Round","Dimension_mm":"15.9","Wall_Thickness_mm":"0.8","Slit_Strip_Width_mm":"47.4","Weight_304_kg_per_m":"0.301","Weight_316L_kg_per_m":"0.303","Weight_430_kg_per_m":"0.294","Weight_6m_304_kg":"1.81","Weight_6m_316L_kg":"1.82","Weight_304_lb_per_ft":"0.202"},{"Profile":"Round","Dimension_mm":"15.9","Wall_Thickness_mm":"1","Slit_Strip_Width_mm":"46.8","Weight_304_kg_per_m":"0.371","Weight_316L_kg_per_m":"0.374","Weight_430_kg_per_m":"0.363","Weight_6m_304_kg":"2.23","Weight_6m_316L_kg":"2.24","Weight_304_lb_per_ft":"0.249"},{"Profile":"Round","Dimension_mm":"15.9","Wall_Thickness_mm":"1.2","Slit_Strip_Width_mm":"46.2","Weight_304_kg_per_m":"0.439","Weight_316L_kg_per_m":"0.442","Weight_430_kg_per_m":"0.429","Weight_6m_304_kg":"2.64","Weight_6m_316L_kg":"2.65","Weight_304_lb_per_ft":"0.295"},{"Profile":"Round","Dimension_mm":"15.9","Wall_Thickness_mm":"1.5","Slit_Strip_Width_mm":"45.2","Weight_304_kg_per_m":"0.538","Weight_316L_kg_per_m":"0.542","Weight_430_kg_per_m":"0.526","Weight_6m_304_kg":"3.23","Weight_6m_316L_kg":"3.25","Weight_304_lb_per_ft":"0.362"},{"Profile":"Round","Dimension_mm":"15.9","Wall_Thickness_mm":"2","Slit_Strip_Width_mm":"43.7","Weight_304_kg_per_m":"0.693","Weight_316L_kg_per_m":"0.697","Weight_430_kg_per_m":"0.677","Weight_6m_304_kg":"4.16","Weight_6m_316L_kg":"4.18","Weight_304_lb_per_ft":"0.465"},{"Profile":"Round","Dimension_mm":"19.05","Wall_Thickness_mm":"0.8","Slit_Strip_Width_mm":"57.3","Weight_304_kg_per_m":"0.364","Weight_316L_kg_per_m":"0.366","Weight_430_kg_per_m":"0.355","Weight_6m_304_kg":"2.18","Weight_6m_316L_kg":"2.20","Weight_304_lb_per_ft":"0.244"},{"Profile":"Round","Dimension_mm":"19.05","Wall_Thickness_mm":"1","Slit_Strip_Width_mm":"56.7","Weight_304_kg_per_m":"0.450","Weight_316L_kg_per_m":"0.453","Weight_430_kg_per_m":"0.439","Weight_6m_304_kg":"2.70","Weight_6m_316L_kg":"2.72","Weight_304_lb_per_ft":"0.302"},{"Profile":"Round","Dimension_mm":"19.05","Wall_Thickness_mm":"1.2","Slit_Strip_Width_mm":"56.1","Weight_304_kg_per_m":"0.534","Weight_316L_kg_per_m":"0.537","Weight_430_kg_per_m":"0.522","Weight_6m_304_kg":"3.20","Weight_6m_316L_kg":"3.22","Weight_304_lb_per_ft":"0.359"},{"Profile":"Round","Dimension_mm":"19.05","Wall_Thickness_mm":"1.5","Slit_Strip_Width_mm":"55.1","Weight_304_kg_per_m":"0.656","Weight_316L_kg_per_m":"0.660","Weight_430_kg_per_m":"0.641","Weight_6m_304_kg":"3.93","Weight_6m_316L_kg":"3.96","Weight_304_lb_per_ft":"0.441"},{"Profile":"Round","Dimension_mm":"19.05","Wall_Thickness_mm":"2","Slit_Strip_Width_mm":"53.6","Weight_304_kg_per_m":"0.850","Weight_316L_kg_per_m":"0.855","Weight_430_kg_per_m":"0.830","Weight_6m_304_kg":"5.10","Weight_6m_316L_kg":"5.13","Weight_304_lb_per_ft":"0.571"},{"Profile":"Round","Dimension_mm":"22.2","Wall_Thickness_mm":"0.8","Slit_Strip_Width_mm":"67.2","Weight_304_kg_per_m":"0.427","Weight_316L_kg_per_m":"0.429","Weight_430_kg_per_m":"0.417","Weight_6m_304_kg":"2.56","Weight_6m_316L_kg":"2.58","Weight_304_lb_per_ft":"0.287"},{"Profile":"Round","Dimension_mm":"22.2","Wall_Thickness_mm":"1","Slit_Strip_Width_mm":"66.6","Weight_304_kg_per_m":"0.528","Weight_316L_kg_per_m":"0.531","Weight_430_kg_per_m":"0.516","Weight_6m_304_kg":"3.17","Weight_6m_316L_kg":"3.19","Weight_304_lb_per_ft":"0.355"},{"Profile":"Round","Dimension_mm":"22.2","Wall_Thickness_mm":"1.2","Slit_Strip_Width_mm":"66.0","Weight_304_kg_per_m":"0.628","Weight_316L_kg_per_m":"0.632","Weight_430_kg_per_m":"0.614","Weight_6m_304_kg":"3.77","Weight_6m_316L_kg":"3.79","Weight_304_lb_per_ft":"0.422"},{"Profile":"Round","Dimension_mm":"22.2","Wall_Thickness_mm":"1.5","Slit_Strip_Width_mm":"65.0","Weight_304_kg_per_m":"0.774","Weight_316L_kg_per_m":"0.778","Weight_430_kg_per_m":"0.756","Weight_6m_304_kg":"4.64","Weight_6m_316L_kg":"4.67","Weight_304_lb_per_ft":"0.520"},{"Profile":"Round","Dimension_mm":"22.2","Wall_Thickness_mm":"2","Slit_Strip_Width_mm":"63.5","Weight_304_kg_per_m":"1.006","Weight_316L_kg_per_m":"1.013","Weight_430_kg_per_m":"0.984","Weight_6m_304_kg":"6.04","Weight_6m_316L_kg":"6.08","Weight_304_lb_per_ft":"0.676"},{"Profile":"Round","Dimension_mm":"22.2","Wall_Thickness_mm":"2.5","Slit_Strip_Width_mm":"61.9","Weight_304_kg_per_m":"1.227","Weight_316L_kg_per_m":"1.235","Weight_430_kg_per_m":"1.199","Weight_6m_304_kg":"7.36","Weight_6m_316L_kg":"7.41","Weight_304_lb_per_ft":"0.824"},{"Profile":"Round","Dimension_mm":"22.2","Wall_Thickness_mm":"3","Slit_Strip_Width_mm":"60.3","Weight_304_kg_per_m":"1.435","Weight_316L_kg_per_m":"1.444","Weight_430_kg_per_m":"1.402","Weight_6m_304_kg":"8.61","Weight_6m_316L_kg":"8.66","Weight_304_lb_per_ft":"0.964"},{"Profile":"Round","Dimension_mm":"25.4","Wall_Thickness_mm":"0.8","Slit_Strip_Width_mm":"77.3","Weight_304_kg_per_m":"0.490","Weight_316L_kg_per_m":"0.493","Weight_430_kg_per_m":"0.479","Weight_6m_304_kg":"2.94","Weight_6m_316L_kg":"2.96","Weight_304_lb_per_ft":"0.329"},{"Profile":"Round","Dimension_mm":"25.4","Wall_Thickness_mm":"1","Slit_Strip_Width_mm":"76.7","Weight_304_kg_per_m":"0.608","Weight_316L_kg_per_m":"0.612","Weight_430_kg_per_m":"0.594","Weight_6m_304_kg":"3.65","Weight_6m_316L_kg":"3.67","Weight_304_lb_per_ft":"0.408"},{"Profile":"Round","Dimension_mm":"25.4","Wall_Thickness_mm":"1.2","Slit_Strip_Width_mm":"76.0","Weight_304_kg_per_m":"0.723","Weight_316L_kg_per_m":"0.728","Weight_430_kg_per_m":"0.707","Weight_6m_304_kg":"4.34","Weight_6m_316L_kg":"4.37","Weight_304_lb_per_ft":"0.486"},{"Profile":"Round","Dimension_mm":"25.4","Wall_Thickness_mm":"1.5","Slit_Strip_Width_mm":"75.1","Weight_304_kg_per_m":"0.893","Weight_316L_kg_per_m":"0.899","Weight_430_kg_per_m":"0.873","Weight_6m_304_kg":"5.36","Weight_6m_316L_kg":"5.39","Weight_304_lb_per_ft":"0.600"},{"Profile":"Round","Dimension_mm":"25.4","Wall_Thickness_mm":"2","Slit_Strip_Width_mm":"73.5","Weight_304_kg_per_m":"1.166","Weight_316L_kg_per_m":"1.173","Weight_430_kg_per_m":"1.139","Weight_6m_304_kg":"7.00","Weight_6m_316L_kg":"7.04","Weight_304_lb_per_ft":"0.783"},{"Profile":"Round","Dimension_mm":"25.4","Wall_Thickness_mm":"2.5","Slit_Strip_Width_mm":"71.9","Weight_304_kg_per_m":"1.426","Weight_316L_kg_per_m":"1.435","Weight_430_kg_per_m":"1.394","Weight_6m_304_kg":"8.56","Weight_6m_316L_kg":"8.61","Weight_304_lb_per_ft":"0.958"},{"Profile":"Round","Dimension_mm":"25.4","Wall_Thickness_mm":"3","Slit_Strip_Width_mm":"70.4","Weight_304_kg_per_m":"1.674","Weight_316L_kg_per_m":"1.685","Weight_430_kg_per_m":"1.636","Weight_6m_304_kg":"10.04","Weight_6m_316L_kg":"10.11","Weight_304_lb_per_ft":"1.125"},{"Profile":"Round","Dimension_mm":"31.8","Wall_Thickness_mm":"0.8","Slit_Strip_Width_mm":"97.4","Weight_304_kg_per_m":"0.618","Weight_316L_kg_per_m":"0.622","Weight_430_kg_per_m":"0.604","Weight_6m_304_kg":"3.71","Weight_6m_316L_kg":"3.73","Weight_304_lb_per_ft":"0.415"},{"Profile":"Round","Dimension_mm":"31.8","Wall_Thickness_mm":"1","Slit_Strip_Width_mm":"96.8","Weight_304_kg_per_m":"0.767","Weight_316L_kg_per_m":"0.772","Weight_430_kg_per_m":"0.750","Weight_6m_304_kg":"4.60","Weight_6m_316L_kg":"4.63","Weight_304_lb_per_ft":"0.516"},{"Profile":"Round","Dimension_mm":"31.8","Wall_Thickness_mm":"1.2","Slit_Strip_Width_mm":"96.1","Weight_304_kg_per_m":"0.915","Weight_316L_kg_per_m":"0.921","Weight_430_kg_per_m":"0.894","Weight_6m_304_kg":"5.49","Weight_6m_316L_kg":"5.52","Weight_304_lb_per_ft":"0.615"},{"Profile":"Round","Dimension_mm":"31.8","Wall_Thickness_mm":"1.5","Slit_Strip_Width_mm":"95.2","Weight_304_kg_per_m":"1.132","Weight_316L_kg_per_m":"1.139","Weight_430_kg_per_m":"1.107","Weight_6m_304_kg":"6.79","Weight_6m_316L_kg":"6.84","Weight_304_lb_per_ft":"0.761"},{"Profile":"Round","Dimension_mm":"31.8","Wall_Thickness_mm":"2","Slit_Strip_Width_mm":"93.6","Weight_304_kg_per_m":"1.485","Weight_316L_kg_per_m":"1.494","Weight_430_kg_per_m":"1.451","Weight_6m_304_kg":"8.91","Weight_6m_316L_kg":"8.96","Weight_304_lb_per_ft":"0.998"},{"Profile":"Round","Dimension_mm":"31.8","Wall_Thickness_mm":"2.5","Slit_Strip_Width_mm":"92.0","Weight_304_kg_per_m":"1.825","Weight_316L_kg_per_m":"1.836","Weight_430_kg_per_m":"1.783","Weight_6m_304_kg":"10.95","Weight_6m_316L_kg":"11.02","Weight_304_lb_per_ft":"1.226"},{"Profile":"Round","Dimension_mm":"31.8","Wall_Thickness_mm":"3","Slit_Strip_Width_mm":"90.5","Weight_304_kg_per_m":"2.152","Weight_316L_kg_per_m":"2.166","Weight_430_kg_per_m":"2.104","Weight_6m_304_kg":"12.91","Weight_6m_316L_kg":"13.00","Weight_304_lb_per_ft":"1.446"},{"Profile":"Round","Dimension_mm":"38.1","Wall_Thickness_mm":"0.8","Slit_Strip_Width_mm":"117.2","Weight_304_kg_per_m":"0.743","Weight_316L_kg_per_m":"0.748","Weight_430_kg_per_m":"0.727","Weight_6m_304_kg":"4.46","Weight_6m_316L_kg":"4.49","Weight_304_lb_per_ft":"0.500"},{"Profile":"Round","Dimension_mm":"38.1","Wall_Thickness_mm":"1","Slit_Strip_Width_mm":"116.6","Weight_304_kg_per_m":"0.924","Weight_316L_kg_per_m":"0.930","Weight_430_kg_per_m":"0.903","Weight_6m_304_kg":"5.55","Weight_6m_316L_kg":"5.58","Weight_304_lb_per_ft":"0.621"},{"Profile":"Round","Dimension_mm":"38.1","Wall_Thickness_mm":"1.2","Slit_Strip_Width_mm":"115.9","Weight_304_kg_per_m":"1.103","Weight_316L_kg_per_m":"1.110","Weight_430_kg_per_m":"1.078","Weight_6m_304_kg":"6.62","Weight_6m_316L_kg":"6.66","Weight_304_lb_per_ft":"0.741"},{"Profile":"Round","Dimension_mm":"38.1","Wall_Thickness_mm":"1.5","Slit_Strip_Width_mm":"115.0","Weight_304_kg_per_m":"1.368","Weight_316L_kg_per_m":"1.376","Weight_430_kg_per_m":"1.337","Weight_6m_304_kg":"8.21","Weight_6m_316L_kg":"8.26","Weight_304_lb_per_ft":"0.919"},{"Profile":"Round","Dimension_mm":"38.1","Wall_Thickness_mm":"2","Slit_Strip_Width_mm":"113.4","Weight_304_kg_per_m":"1.799","Weight_316L_kg_per_m":"1.810","Weight_430_kg_per_m":"1.758","Weight_6m_304_kg":"10.79","Weight_6m_316L_kg":"10.86","Weight_304_lb_per_ft":"1.209"},{"Profile":"Round","Dimension_mm":"38.1","Wall_Thickness_mm":"2.5","Slit_Strip_Width_mm":"111.8","Weight_304_kg_per_m":"2.217","Weight_316L_kg_per_m":"2.231","Weight_430_kg_per_m":"2.167","Weight_6m_304_kg":"13.30","Weight_6m_316L_kg":"13.39","Weight_304_lb_per_ft":"1.490"},{"Profile":"Round","Dimension_mm":"38.1","Wall_Thickness_mm":"3","Slit_Strip_Width_mm":"110.3","Weight_304_kg_per_m":"2.623","Weight_316L_kg_per_m":"2.640","Weight_430_kg_per_m":"2.564","Weight_6m_304_kg":"15.74","Weight_6m_316L_kg":"15.84","Weight_304_lb_per_ft":"1.763"},{"Profile":"Round","Dimension_mm":"42.4","Wall_Thickness_mm":"0.8","Slit_Strip_Width_mm":"130.7","Weight_304_kg_per_m":"0.829","Weight_316L_kg_per_m":"0.834","Weight_430_kg_per_m":"0.810","Weight_6m_304_kg":"4.97","Weight_6m_316L_kg":"5.01","Weight_304_lb_per_ft":"0.557"},{"Profile":"Round","Dimension_mm":"42.4","Wall_Thickness_mm":"1","Slit_Strip_Width_mm":"130.1","Weight_304_kg_per_m":"1.031","Weight_316L_kg_per_m":"1.038","Weight_430_kg_per_m":"1.008","Weight_6m_304_kg":"6.19","Weight_6m_316L_kg":"6.23","Weight_304_lb_per_ft":"0.693"},{"Profile":"Round","Dimension_mm":"42.4","Wall_Thickness_mm":"1.2","Slit_Strip_Width_mm":"129.4","Weight_304_kg_per_m":"1.232","Weight_316L_kg_per_m":"1.239","Weight_430_kg_per_m":"1.204","Weight_6m_304_kg":"7.39","Weight_6m_316L_kg":"7.44","Weight_304_lb_per_ft":"0.828"},{"Profile":"Round","Dimension_mm":"42.4","Wall_Thickness_mm":"1.5","Slit_Strip_Width_mm":"128.5","Weight_304_kg_per_m":"1.528","Weight_316L_kg_per_m":"1.538","Weight_430_kg_per_m":"1.494","Weight_6m_304_kg":"9.17","Weight_6m_316L_kg":"9.23","Weight_304_lb_per_ft":"1.027"},{"Profile":"Round","Dimension_mm":"42.4","Wall_Thickness_mm":"2","Slit_Strip_Width_mm":"126.9","Weight_304_kg_per_m":"2.013","Weight_316L_kg_per_m":"2.026","Weight_430_kg_per_m":"1.967","Weight_6m_304_kg":"12.08","Weight_6m_316L_kg":"12.15","Weight_304_lb_per_ft":"1.353"},{"Profile":"Round","Dimension_mm":"42.4","Wall_Thickness_mm":"2.5","Slit_Strip_Width_mm":"125.3","Weight_304_kg_per_m":"2.485","Weight_316L_kg_per_m":"2.501","Weight_430_kg_per_m":"2.429","Weight_6m_304_kg":"14.91","Weight_6m_316L_kg":"15.00","Weight_304_lb_per_ft":"1.670"},{"Profile":"Round","Dimension_mm":"42.4","Wall_Thickness_mm":"3","Slit_Strip_Width_mm":"123.8","Weight_304_kg_per_m":"2.945","Weight_316L_kg_per_m":"2.963","Weight_430_kg_per_m":"2.878","Weight_6m_304_kg":"17.67","Weight_6m_316L_kg":"17.78","Weight_304_lb_per_ft":"1.979"},{"Profile":"Round","Dimension_mm":"48.3","Wall_Thickness_mm":"0.8","Slit_Strip_Width_mm":"149.2","Weight_304_kg_per_m":"0.947","Weight_316L_kg_per_m":"0.953","Weight_430_kg_per_m":"0.925","Weight_6m_304_kg":"5.68","Weight_6m_316L_kg":"5.72","Weight_304_lb_per_ft":"0.636"},{"Profile":"Round","Dimension_mm":"48.3","Wall_Thickness_mm":"1","Slit_Strip_Width_mm":"148.6","Weight_304_kg_per_m":"1.178","Weight_316L_kg_per_m":"1.186","Weight_430_kg_per_m":"1.152","Weight_6m_304_kg":"7.07","Weight_6m_316L_kg":"7.11","Weight_304_lb_per_ft":"0.792"},{"Profile":"Round","Dimension_mm":"48.3","Wall_Thickness_mm":"1.2","Slit_Strip_Width_mm":"148.0","Weight_304_kg_per_m":"1.408","Weight_316L_kg_per_m":"1.417","Weight_430_kg_per_m":"1.376","Weight_6m_304_kg":"8.45","Weight_6m_316L_kg":"8.50","Weight_304_lb_per_ft":"0.946"},{"Profile":"Round","Dimension_mm":"48.3","Wall_Thickness_mm":"1.5","Slit_Strip_Width_mm":"147.0","Weight_304_kg_per_m":"1.749","Weight_316L_kg_per_m":"1.760","Weight_430_kg_per_m":"1.709","Weight_6m_304_kg":"10.49","Weight_6m_316L_kg":"10.56","Weight_304_lb_per_ft":"1.175"},{"Profile":"Round","Dimension_mm":"48.3","Wall_Thickness_mm":"2","Slit_Strip_Width_mm":"145.5","Weight_304_kg_per_m":"2.307","Weight_316L_kg_per_m":"2.321","Weight_430_kg_per_m":"2.255","Weight_6m_304_kg":"13.84","Weight_6m_316L_kg":"13.93","Weight_304_lb_per_ft":"1.550"},{"Profile":"Round","Dimension_mm":"48.3","Wall_Thickness_mm":"2.5","Slit_Strip_Width_mm":"143.9","Weight_304_kg_per_m":"2.853","Weight_316L_kg_per_m":"2.871","Weight_430_kg_per_m":"2.788","Weight_6m_304_kg":"17.12","Weight_6m_316L_kg":"17.22","Weight_304_lb_per_ft":"1.917"},{"Profile":"Round","Dimension_mm":"48.3","Wall_Thickness_mm":"3","Slit_Strip_Width_mm":"142.3","Weight_304_kg_per_m":"3.386","Weight_316L_kg_per_m":"3.407","Weight_430_kg_per_m":"3.309","Weight_6m_304_kg":"20.31","Weight_6m_316L_kg":"20.44","Weight_304_lb_per_ft":"2.275"},{"Profile":"Round","Dimension_mm":"50.8","Wall_Thickness_mm":"0.8","Slit_Strip_Width_mm":"157.1","Weight_304_kg_per_m":"0.997","Weight_316L_kg_per_m":"1.003","Weight_430_kg_per_m":"0.974","Weight_6m_304_kg":"5.98","Weight_6m_316L_kg":"6.02","Weight_304_lb_per_ft":"0.670"},{"Profile":"Round","Dimension_mm":"50.8","Wall_Thickness_mm":"1","Slit_Strip_Width_mm":"156.5","Weight_304_kg_per_m":"1.241","Weight_316L_kg_per_m":"1.248","Weight_430_kg_per_m":"1.212","Weight_6m_304_kg":"7.44","Weight_6m_316L_kg":"7.49","Weight_304_lb_per_ft":"0.834"},{"Profile":"Round","Dimension_mm":"50.8","Wall_Thickness_mm":"1.2","Slit_Strip_Width_mm":"155.8","Weight_304_kg_per_m":"1.483","Weight_316L_kg_per_m":"1.492","Weight_430_kg_per_m":"1.449","Weight_6m_304_kg":"8.90","Weight_6m_316L_kg":"8.95","Weight_304_lb_per_ft":"0.996"},{"Profile":"Round","Dimension_mm":"50.8","Wall_Thickness_mm":"1.5","Slit_Strip_Width_mm":"154.9","Weight_304_kg_per_m":"1.842","Weight_316L_kg_per_m":"1.854","Weight_430_kg_per_m":"1.800","Weight_6m_304_kg":"11.05","Weight_6m_316L_kg":"11.12","Weight_304_lb_per_ft":"1.238"},{"Profile":"Round","Dimension_mm":"50.8","Wall_Thickness_mm":"2","Slit_Strip_Width_mm":"153.3","Weight_304_kg_per_m":"2.431","Weight_316L_kg_per_m":"2.447","Weight_430_kg_per_m":"2.376","Weight_6m_304_kg":"14.59","Weight_6m_316L_kg":"14.68","Weight_304_lb_per_ft":"1.634"},{"Profile":"Round","Dimension_mm":"50.8","Wall_Thickness_mm":"2.5","Slit_Strip_Width_mm":"151.7","Weight_304_kg_per_m":"3.008","Weight_316L_kg_per_m":"3.027","Weight_430_kg_per_m":"2.940","Weight_6m_304_kg":"18.05","Weight_6m_316L_kg":"18.16","Weight_304_lb_per_ft":"2.021"},{"Profile":"Round","Dimension_mm":"50.8","Wall_Thickness_mm":"3","Slit_Strip_Width_mm":"150.2","Weight_304_kg_per_m":"3.572","Weight_316L_kg_per_m":"3.595","Weight_430_kg_per_m":"3.491","Weight_6m_304_kg":"21.43","Weight_6m_316L_kg":"21.57","Weight_304_lb_per_ft":"2.401"},{"Profile":"Round","Dimension_mm":"63.5","Wall_Thickness_mm":"0.8","Slit_Strip_Width_mm":"197.0","Weight_304_kg_per_m":"1.250","Weight_316L_kg_per_m":"1.258","Weight_430_kg_per_m":"1.221","Weight_6m_304_kg":"7.50","Weight_6m_316L_kg":"7.55","Weight_304_lb_per_ft":"0.840"},{"Profile":"Round","Dimension_mm":"63.5","Wall_Thickness_mm":"1","Slit_Strip_Width_mm":"196.3","Weight_304_kg_per_m":"1.557","Weight_316L_kg_per_m":"1.567","Weight_430_kg_per_m":"1.522","Weight_6m_304_kg":"9.34","Weight_6m_316L_kg":"9.40","Weight_304_lb_per_ft":"1.046"},{"Profile":"Round","Dimension_mm":"63.5","Wall_Thickness_mm":"1.2","Slit_Strip_Width_mm":"195.7","Weight_304_kg_per_m":"1.862","Weight_316L_kg_per_m":"1.874","Weight_430_kg_per_m":"1.820","Weight_6m_304_kg":"11.17","Weight_6m_316L_kg":"11.25","Weight_304_lb_per_ft":"1.252"},{"Profile":"Round","Dimension_mm":"63.5","Wall_Thickness_mm":"1.5","Slit_Strip_Width_mm":"194.8","Weight_304_kg_per_m":"2.317","Weight_316L_kg_per_m":"2.332","Weight_430_kg_per_m":"2.264","Weight_6m_304_kg":"13.90","Weight_6m_316L_kg":"13.99","Weight_304_lb_per_ft":"1.557"},{"Profile":"Round","Dimension_mm":"63.5","Wall_Thickness_mm":"2","Slit_Strip_Width_mm":"193.2","Weight_304_kg_per_m":"3.064","Weight_316L_kg_per_m":"3.084","Weight_430_kg_per_m":"2.995","Weight_6m_304_kg":"18.39","Weight_6m_316L_kg":"18.50","Weight_304_lb_per_ft":"2.059"},{"Profile":"Round","Dimension_mm":"63.5","Wall_Thickness_mm":"2.5","Slit_Strip_Width_mm":"191.6","Weight_304_kg_per_m":"3.799","Weight_316L_kg_per_m":"3.823","Weight_430_kg_per_m":"3.713","Weight_6m_304_kg":"22.80","Weight_6m_316L_kg":"22.94","Weight_304_lb_per_ft":"2.553"},{"Profile":"Round","Dimension_mm":"63.5","Wall_Thickness_mm":"3","Slit_Strip_Width_mm":"190.1","Weight_304_kg_per_m":"4.522","Weight_316L_kg_per_m":"4.550","Weight_430_kg_per_m":"4.419","Weight_6m_304_kg":"27.13","Weight_6m_316L_kg":"27.30","Weight_304_lb_per_ft":"3.038"},{"Profile":"Round","Dimension_mm":"76.2","Wall_Thickness_mm":"1.2","Slit_Strip_Width_mm":"235.6","Weight_304_kg_per_m":"2.242","Weight_316L_kg_per_m":"2.256","Weight_430_kg_per_m":"2.191","Weight_6m_304_kg":"13.45","Weight_6m_316L_kg":"13.54","Weight_304_lb_per_ft":"1.507"},{"Profile":"Round","Dimension_mm":"76.2","Wall_Thickness_mm":"1.5","Slit_Strip_Width_mm":"234.7","Weight_304_kg_per_m":"2.791","Weight_316L_kg_per_m":"2.809","Weight_430_kg_per_m":"2.728","Weight_6m_304_kg":"16.75","Weight_6m_316L_kg":"16.85","Weight_304_lb_per_ft":"1.876"},{"Profile":"Round","Dimension_mm":"76.2","Wall_Thickness_mm":"2","Slit_Strip_Width_mm":"233.1","Weight_304_kg_per_m":"3.697","Weight_316L_kg_per_m":"3.720","Weight_430_kg_per_m":"3.613","Weight_6m_304_kg":"22.18","Weight_6m_316L_kg":"22.32","Weight_304_lb_per_ft":"2.484"},{"Profile":"Round","Dimension_mm":"76.2","Wall_Thickness_mm":"2.5","Slit_Strip_Width_mm":"231.5","Weight_304_kg_per_m":"4.590","Weight_316L_kg_per_m":"4.619","Weight_430_kg_per_m":"4.486","Weight_6m_304_kg":"27.54","Weight_6m_316L_kg":"27.71","Weight_304_lb_per_ft":"3.084"},{"Profile":"Round","Dimension_mm":"76.2","Wall_Thickness_mm":"3","Slit_Strip_Width_mm":"230.0","Weight_304_kg_per_m":"5.471","Weight_316L_kg_per_m":"5.505","Weight_430_kg_per_m":"5.347","Weight_6m_304_kg":"32.83","Weight_6m_316L_kg":"33.03","Weight_304_lb_per_ft":"3.676"},{"Profile":"Round","Dimension_mm":"88.9","Wall_Thickness_mm":"1.2","Slit_Strip_Width_mm":"275.5","Weight_304_kg_per_m":"2.622","Weight_316L_kg_per_m":"2.638","Weight_430_kg_per_m":"2.562","Weight_6m_304_kg":"15.73","Weight_6m_316L_kg":"15.83","Weight_304_lb_per_ft":"1.762"},{"Profile":"Round","Dimension_mm":"88.9","Wall_Thickness_mm":"1.5","Slit_Strip_Width_mm":"274.6","Weight_304_kg_per_m":"3.266","Weight_316L_kg_per_m":"3.287","Weight_430_kg_per_m":"3.192","Weight_6m_304_kg":"19.60","Weight_6m_316L_kg":"19.72","Weight_304_lb_per_ft":"2.195"},{"Profile":"Round","Dimension_mm":"88.9","Wall_Thickness_mm":"2","Slit_Strip_Width_mm":"273.0","Weight_304_kg_per_m":"4.330","Weight_316L_kg_per_m":"4.357","Weight_430_kg_per_m":"4.232","Weight_6m_304_kg":"25.98","Weight_6m_316L_kg":"26.14","Weight_304_lb_per_ft":"2.910"},{"Profile":"Round","Dimension_mm":"88.9","Wall_Thickness_mm":"2.5","Slit_Strip_Width_mm":"271.4","Weight_304_kg_per_m":"5.381","Weight_316L_kg_per_m":"5.415","Weight_430_kg_per_m":"5.259","Weight_6m_304_kg":"32.29","Weight_6m_316L_kg":"32.49","Weight_304_lb_per_ft":"3.616"},{"Profile":"Round","Dimension_mm":"88.9","Wall_Thickness_mm":"3","Slit_Strip_Width_mm":"269.9","Weight_304_kg_per_m":"6.420","Weight_316L_kg_per_m":"6.461","Weight_430_kg_per_m":"6.274","Weight_6m_304_kg":"38.52","Weight_6m_316L_kg":"38.76","Weight_304_lb_per_ft":"4.314"},{"Profile":"Round","Dimension_mm":"101.6","Wall_Thickness_mm":"1.2","Slit_Strip_Width_mm":"315.4","Weight_304_kg_per_m":"3.001","Weight_316L_kg_per_m":"3.020","Weight_430_kg_per_m":"2.933","Weight_6m_304_kg":"18.01","Weight_6m_316L_kg":"18.12","Weight_304_lb_per_ft":"2.017"},{"Profile":"Round","Dimension_mm":"101.6","Wall_Thickness_mm":"1.5","Slit_Strip_Width_mm":"314.5","Weight_304_kg_per_m":"3.741","Weight_316L_kg_per_m":"3.764","Weight_430_kg_per_m":"3.656","Weight_6m_304_kg":"22.44","Weight_6m_316L_kg":"22.59","Weight_304_lb_per_ft":"2.514"},{"Profile":"Round","Dimension_mm":"101.6","Wall_Thickness_mm":"2","Slit_Strip_Width_mm":"312.9","Weight_304_kg_per_m":"4.963","Weight_316L_kg_per_m":"4.994","Weight_430_kg_per_m":"4.850","Weight_6m_304_kg":"29.78","Weight_6m_316L_kg":"29.96","Weight_304_lb_per_ft":"3.335"},{"Profile":"Round","Dimension_mm":"101.6","Wall_Thickness_mm":"2.5","Slit_Strip_Width_mm":"311.3","Weight_304_kg_per_m":"6.172","Weight_316L_kg_per_m":"6.211","Weight_430_kg_per_m":"6.032","Weight_6m_304_kg":"37.03","Weight_6m_316L_kg":"37.27","Weight_304_lb_per_ft":"4.147"},{"Profile":"Round","Dimension_mm":"101.6","Wall_Thickness_mm":"3","Slit_Strip_Width_mm":"309.8","Weight_304_kg_per_m":"7.369","Weight_316L_kg_per_m":"7.416","Weight_430_kg_per_m":"7.202","Weight_6m_304_kg":"44.22","Weight_6m_316L_kg":"44.49","Weight_304_lb_per_ft":"4.952"},{"Profile":"Round","Dimension_mm":"114.3","Wall_Thickness_mm":"1.2","Slit_Strip_Width_mm":"355.3","Weight_304_kg_per_m":"3.381","Weight_316L_kg_per_m":"3.402","Weight_430_kg_per_m":"3.304","Weight_6m_304_kg":"20.29","Weight_6m_316L_kg":"20.41","Weight_304_lb_per_ft":"2.272"},{"Profile":"Round","Dimension_mm":"114.3","Wall_Thickness_mm":"1.5","Slit_Strip_Width_mm":"354.4","Weight_304_kg_per_m":"4.215","Weight_316L_kg_per_m":"4.242","Weight_430_kg_per_m":"4.120","Weight_6m_304_kg":"25.29","Weight_6m_316L_kg":"25.45","Weight_304_lb_per_ft":"2.833"},{"Profile":"Round","Dimension_mm":"114.3","Wall_Thickness_mm":"2","Slit_Strip_Width_mm":"352.8","Weight_304_kg_per_m":"5.595","Weight_316L_kg_per_m":"5.631","Weight_430_kg_per_m":"5.468","Weight_6m_304_kg":"33.57","Weight_6m_316L_kg":"33.78","Weight_304_lb_per_ft":"3.760"},{"Profile":"Round","Dimension_mm":"114.3","Wall_Thickness_mm":"2.5","Slit_Strip_Width_mm":"351.2","Weight_304_kg_per_m":"6.963","Weight_316L_kg_per_m":"7.007","Weight_430_kg_per_m":"6.805","Weight_6m_304_kg":"41.78","Weight_6m_316L_kg":"42.04","Weight_304_lb_per_ft":"4.679"},{"Profile":"Round","Dimension_mm":"114.3","Wall_Thickness_mm":"3","Slit_Strip_Width_mm":"349.7","Weight_304_kg_per_m":"8.318","Weight_316L_kg_per_m":"8.371","Weight_430_kg_per_m":"8.130","Weight_6m_304_kg":"49.91","Weight_6m_316L_kg":"50.23","Weight_304_lb_per_ft":"5.590"},{"Profile":"Square","Dimension_mm":"15x15","Wall_Thickness_mm":"1","Slit_Strip_Width_mm":"56.9","Weight_304_kg_per_m":"0.451","Weight_316L_kg_per_m":"0.454","Weight_430_kg_per_m":"0.441","Weight_6m_304_kg":"2.71","Weight_6m_316L_kg":"2.72","Weight_304_lb_per_ft":"0.303"},{"Profile":"Square","Dimension_mm":"15x15","Wall_Thickness_mm":"1.2","Slit_Strip_Width_mm":"56.2","Weight_304_kg_per_m":"0.535","Weight_316L_kg_per_m":"0.538","Weight_430_kg_per_m":"0.523","Weight_6m_304_kg":"3.21","Weight_6m_316L_kg":"3.23","Weight_304_lb_per_ft":"0.360"},{"Profile":"Square","Dimension_mm":"15x15","Wall_Thickness_mm":"1.5","Slit_Strip_Width_mm":"55.3","Weight_304_kg_per_m":"0.658","Weight_316L_kg_per_m":"0.662","Weight_430_kg_per_m":"0.643","Weight_6m_304_kg":"3.95","Weight_6m_316L_kg":"3.97","Weight_304_lb_per_ft":"0.442"},{"Profile":"Square","Dimension_mm":"15x15","Wall_Thickness_mm":"2","Slit_Strip_Width_mm":"53.7","Weight_304_kg_per_m":"0.852","Weight_316L_kg_per_m":"0.857","Weight_430_kg_per_m":"0.833","Weight_6m_304_kg":"5.11","Weight_6m_316L_kg":"5.14","Weight_304_lb_per_ft":"0.572"},{"Profile":"Square","Dimension_mm":"20x20","Wall_Thickness_mm":"1","Slit_Strip_Width_mm":"76.9","Weight_304_kg_per_m":"0.609","Weight_316L_kg_per_m":"0.613","Weight_430_kg_per_m":"0.596","Weight_6m_304_kg":"3.66","Weight_6m_316L_kg":"3.68","Weight_304_lb_per_ft":"0.410"},{"Profile":"Square","Dimension_mm":"20x20","Wall_Thickness_mm":"1.2","Slit_Strip_Width_mm":"76.2","Weight_304_kg_per_m":"0.725","Weight_316L_kg_per_m":"0.730","Weight_430_kg_per_m":"0.709","Weight_6m_304_kg":"4.35","Weight_6m_316L_kg":"4.38","Weight_304_lb_per_ft":"0.487"},{"Profile":"Square","Dimension_mm":"20x20","Wall_Thickness_mm":"1.5","Slit_Strip_Width_mm":"75.3","Weight_304_kg_per_m":"0.896","Weight_316L_kg_per_m":"0.901","Weight_430_kg_per_m":"0.875","Weight_6m_304_kg":"5.37","Weight_6m_316L_kg":"5.41","Weight_304_lb_per_ft":"0.602"},{"Profile":"Square","Dimension_mm":"20x20","Wall_Thickness_mm":"2","Slit_Strip_Width_mm":"73.7","Weight_304_kg_per_m":"1.169","Weight_316L_kg_per_m":"1.177","Weight_430_kg_per_m":"1.143","Weight_6m_304_kg":"7.01","Weight_6m_316L_kg":"7.06","Weight_304_lb_per_ft":"0.786"},{"Profile":"Square","Dimension_mm":"25x25","Wall_Thickness_mm":"1","Slit_Strip_Width_mm":"96.9","Weight_304_kg_per_m":"0.768","Weight_316L_kg_per_m":"0.773","Weight_430_kg_per_m":"0.751","Weight_6m_304_kg":"4.61","Weight_6m_316L_kg":"4.64","Weight_304_lb_per_ft":"0.516"},{"Profile":"Square","Dimension_mm":"25x25","Wall_Thickness_mm":"1.2","Slit_Strip_Width_mm":"96.2","Weight_304_kg_per_m":"0.916","Weight_316L_kg_per_m":"0.921","Weight_430_kg_per_m":"0.895","Weight_6m_304_kg":"5.49","Weight_6m_316L_kg":"5.53","Weight_304_lb_per_ft":"0.615"},{"Profile":"Square","Dimension_mm":"25x25","Wall_Thickness_mm":"1.5","Slit_Strip_Width_mm":"95.3","Weight_304_kg_per_m":"1.133","Weight_316L_kg_per_m":"1.141","Weight_430_kg_per_m":"1.108","Weight_6m_304_kg":"6.80","Weight_6m_316L_kg":"6.84","Weight_304_lb_per_ft":"0.762"},{"Profile":"Square","Dimension_mm":"25x25","Wall_Thickness_mm":"2","Slit_Strip_Width_mm":"93.7","Weight_304_kg_per_m":"1.486","Weight_316L_kg_per_m":"1.496","Weight_430_kg_per_m":"1.453","Weight_6m_304_kg":"8.92","Weight_6m_316L_kg":"8.97","Weight_304_lb_per_ft":"0.999"},{"Profile":"Square","Dimension_mm":"25x25","Wall_Thickness_mm":"2.5","Slit_Strip_Width_mm":"92.1","Weight_304_kg_per_m":"1.827","Weight_316L_kg_per_m":"1.838","Weight_430_kg_per_m":"1.785","Weight_6m_304_kg":"10.96","Weight_6m_316L_kg":"11.03","Weight_304_lb_per_ft":"1.228"},{"Profile":"Square","Dimension_mm":"25x25","Wall_Thickness_mm":"3","Slit_Strip_Width_mm":"90.6","Weight_304_kg_per_m":"2.155","Weight_316L_kg_per_m":"2.168","Weight_430_kg_per_m":"2.106","Weight_6m_304_kg":"12.93","Weight_6m_316L_kg":"13.01","Weight_304_lb_per_ft":"1.448"},{"Profile":"Square","Dimension_mm":"30x30","Wall_Thickness_mm":"1","Slit_Strip_Width_mm":"116.9","Weight_304_kg_per_m":"0.927","Weight_316L_kg_per_m":"0.933","Weight_430_kg_per_m":"0.906","Weight_6m_304_kg":"5.56","Weight_6m_316L_kg":"5.60","Weight_304_lb_per_ft":"0.623"},{"Profile":"Square","Dimension_mm":"30x30","Wall_Thickness_mm":"1.2","Slit_Strip_Width_mm":"116.2","Weight_304_kg_per_m":"1.106","Weight_316L_kg_per_m":"1.113","Weight_430_kg_per_m":"1.081","Weight_6m_304_kg":"6.64","Weight_6m_316L_kg":"6.68","Weight_304_lb_per_ft":"0.743"},{"Profile":"Square","Dimension_mm":"30x30","Wall_Thickness_mm":"1.5","Slit_Strip_Width_mm":"115.3","Weight_304_kg_per_m":"1.371","Weight_316L_kg_per_m":"1.380","Weight_430_kg_per_m":"1.340","Weight_6m_304_kg":"8.23","Weight_6m_316L_kg":"8.28","Weight_304_lb_per_ft":"0.922"},{"Profile":"Square","Dimension_mm":"30x30","Wall_Thickness_mm":"2","Slit_Strip_Width_mm":"113.7","Weight_304_kg_per_m":"1.804","Weight_316L_kg_per_m":"1.815","Weight_430_kg_per_m":"1.763","Weight_6m_304_kg":"10.82","Weight_6m_316L_kg":"10.89","Weight_304_lb_per_ft":"1.212"},{"Profile":"Square","Dimension_mm":"30x30","Wall_Thickness_mm":"2.5","Slit_Strip_Width_mm":"112.1","Weight_304_kg_per_m":"2.223","Weight_316L_kg_per_m":"2.237","Weight_430_kg_per_m":"2.173","Weight_6m_304_kg":"13.34","Weight_6m_316L_kg":"13.42","Weight_304_lb_per_ft":"1.494"},{"Profile":"Square","Dimension_mm":"30x30","Wall_Thickness_mm":"3","Slit_Strip_Width_mm":"110.6","Weight_304_kg_per_m":"2.631","Weight_316L_kg_per_m":"2.647","Weight_430_kg_per_m":"2.571","Weight_6m_304_kg":"15.78","Weight_6m_316L_kg":"15.88","Weight_304_lb_per_ft":"1.768"},{"Profile":"Square","Dimension_mm":"38x38","Wall_Thickness_mm":"1","Slit_Strip_Width_mm":"148.9","Weight_304_kg_per_m":"1.180","Weight_316L_kg_per_m":"1.188","Weight_430_kg_per_m":"1.154","Weight_6m_304_kg":"7.08","Weight_6m_316L_kg":"7.13","Weight_304_lb_per_ft":"0.793"},{"Profile":"Square","Dimension_mm":"38x38","Wall_Thickness_mm":"1.2","Slit_Strip_Width_mm":"148.2","Weight_304_kg_per_m":"1.411","Weight_316L_kg_per_m":"1.419","Weight_430_kg_per_m":"1.379","Weight_6m_304_kg":"8.46","Weight_6m_316L_kg":"8.52","Weight_304_lb_per_ft":"0.948"},{"Profile":"Square","Dimension_mm":"38x38","Wall_Thickness_mm":"1.5","Slit_Strip_Width_mm":"147.3","Weight_304_kg_per_m":"1.752","Weight_316L_kg_per_m":"1.763","Weight_430_kg_per_m":"1.712","Weight_6m_304_kg":"10.51","Weight_6m_316L_kg":"10.58","Weight_304_lb_per_ft":"1.177"},{"Profile":"Square","Dimension_mm":"38x38","Wall_Thickness_mm":"2","Slit_Strip_Width_mm":"145.7","Weight_304_kg_per_m":"2.311","Weight_316L_kg_per_m":"2.326","Weight_430_kg_per_m":"2.259","Weight_6m_304_kg":"13.87","Weight_6m_316L_kg":"13.95","Weight_304_lb_per_ft":"1.553"},{"Profile":"Square","Dimension_mm":"38x38","Wall_Thickness_mm":"2.5","Slit_Strip_Width_mm":"144.1","Weight_304_kg_per_m":"2.858","Weight_316L_kg_per_m":"2.876","Weight_430_kg_per_m":"2.793","Weight_6m_304_kg":"17.15","Weight_6m_316L_kg":"17.25","Weight_304_lb_per_ft":"1.920"},{"Profile":"Square","Dimension_mm":"38x38","Wall_Thickness_mm":"3","Slit_Strip_Width_mm":"142.6","Weight_304_kg_per_m":"3.392","Weight_316L_kg_per_m":"3.413","Weight_430_kg_per_m":"3.315","Weight_6m_304_kg":"20.35","Weight_6m_316L_kg":"20.48","Weight_304_lb_per_ft":"2.279"},{"Profile":"Square","Dimension_mm":"40x40","Wall_Thickness_mm":"1","Slit_Strip_Width_mm":"156.9","Weight_304_kg_per_m":"1.244","Weight_316L_kg_per_m":"1.252","Weight_430_kg_per_m":"1.216","Weight_6m_304_kg":"7.46","Weight_6m_316L_kg":"7.51","Weight_304_lb_per_ft":"0.836"},{"Profile":"Square","Dimension_mm":"40x40","Wall_Thickness_mm":"1.2","Slit_Strip_Width_mm":"156.2","Weight_304_kg_per_m":"1.487","Weight_316L_kg_per_m":"1.496","Weight_430_kg_per_m":"1.453","Weight_6m_304_kg":"8.92","Weight_6m_316L_kg":"8.98","Weight_304_lb_per_ft":"0.999"},{"Profile":"Square","Dimension_mm":"40x40","Wall_Thickness_mm":"1.5","Slit_Strip_Width_mm":"155.3","Weight_304_kg_per_m":"1.847","Weight_316L_kg_per_m":"1.859","Weight_430_kg_per_m":"1.805","Weight_6m_304_kg":"11.08","Weight_6m_316L_kg":"11.15","Weight_304_lb_per_ft":"1.241"},{"Profile":"Square","Dimension_mm":"40x40","Wall_Thickness_mm":"2","Slit_Strip_Width_mm":"153.7","Weight_304_kg_per_m":"2.438","Weight_316L_kg_per_m":"2.453","Weight_430_kg_per_m":"2.383","Weight_6m_304_kg":"14.63","Weight_6m_316L_kg":"14.72","Weight_304_lb_per_ft":"1.638"},{"Profile":"Square","Dimension_mm":"40x40","Wall_Thickness_mm":"2.5","Slit_Strip_Width_mm":"152.1","Weight_304_kg_per_m":"3.016","Weight_316L_kg_per_m":"3.035","Weight_430_kg_per_m":"2.948","Weight_6m_304_kg":"18.10","Weight_6m_316L_kg":"18.21","Weight_304_lb_per_ft":"2.027"},{"Profile":"Square","Dimension_mm":"40x40","Wall_Thickness_mm":"3","Slit_Strip_Width_mm":"150.6","Weight_304_kg_per_m":"3.582","Weight_316L_kg_per_m":"3.605","Weight_430_kg_per_m":"3.501","Weight_6m_304_kg":"21.49","Weight_6m_316L_kg":"21.63","Weight_304_lb_per_ft":"2.407"},{"Profile":"Square","Dimension_mm":"50x50","Wall_Thickness_mm":"1","Slit_Strip_Width_mm":"196.9","Weight_304_kg_per_m":"1.561","Weight_316L_kg_per_m":"1.571","Weight_430_kg_per_m":"1.526","Weight_6m_304_kg":"9.37","Weight_6m_316L_kg":"9.43","Weight_304_lb_per_ft":"1.049"},{"Profile":"Square","Dimension_mm":"50x50","Wall_Thickness_mm":"1.2","Slit_Strip_Width_mm":"196.2","Weight_304_kg_per_m":"1.867","Weight_316L_kg_per_m":"1.879","Weight_430_kg_per_m":"1.825","Weight_6m_304_kg":"11.20","Weight_6m_316L_kg":"11.27","Weight_304_lb_per_ft":"1.255"},{"Profile":"Square","Dimension_mm":"50x50","Wall_Thickness_mm":"1.5","Slit_Strip_Width_mm":"195.3","Weight_304_kg_per_m":"2.323","Weight_316L_kg_per_m":"2.338","Weight_430_kg_per_m":"2.270","Weight_6m_304_kg":"13.94","Weight_6m_316L_kg":"14.03","Weight_304_lb_per_ft":"1.561"},{"Profile":"Square","Dimension_mm":"50x50","Wall_Thickness_mm":"2","Slit_Strip_Width_mm":"193.7","Weight_304_kg_per_m":"3.072","Weight_316L_kg_per_m":"3.092","Weight_430_kg_per_m":"3.003","Weight_6m_304_kg":"18.43","Weight_6m_316L_kg":"18.55","Weight_304_lb_per_ft":"2.065"},{"Profile":"Square","Dimension_mm":"50x50","Wall_Thickness_mm":"2.5","Slit_Strip_Width_mm":"192.1","Weight_304_kg_per_m":"3.809","Weight_316L_kg_per_m":"3.833","Weight_430_kg_per_m":"3.723","Weight_6m_304_kg":"22.86","Weight_6m_316L_kg":"23.00","Weight_304_lb_per_ft":"2.560"},{"Profile":"Square","Dimension_mm":"50x50","Wall_Thickness_mm":"3","Slit_Strip_Width_mm":"190.6","Weight_304_kg_per_m":"4.534","Weight_316L_kg_per_m":"4.562","Weight_430_kg_per_m":"4.431","Weight_6m_304_kg":"27.20","Weight_6m_316L_kg":"27.37","Weight_304_lb_per_ft":"3.047"},{"Profile":"Square","Dimension_mm":"60x60","Wall_Thickness_mm":"1","Slit_Strip_Width_mm":"236.9","Weight_304_kg_per_m":"1.878","Weight_316L_kg_per_m":"1.890","Weight_430_kg_per_m":"1.836","Weight_6m_304_kg":"11.27","Weight_6m_316L_kg":"11.34","Weight_304_lb_per_ft":"1.262"},{"Profile":"Square","Dimension_mm":"60x60","Wall_Thickness_mm":"1.2","Slit_Strip_Width_mm":"236.2","Weight_304_kg_per_m":"2.248","Weight_316L_kg_per_m":"2.262","Weight_430_kg_per_m":"2.197","Weight_6m_304_kg":"13.49","Weight_6m_316L_kg":"13.57","Weight_304_lb_per_ft":"1.511"},{"Profile":"Square","Dimension_mm":"60x60","Wall_Thickness_mm":"1.5","Slit_Strip_Width_mm":"235.3","Weight_304_kg_per_m":"2.799","Weight_316L_kg_per_m":"2.816","Weight_430_kg_per_m":"2.735","Weight_6m_304_kg":"16.79","Weight_6m_316L_kg":"16.90","Weight_304_lb_per_ft":"1.881"},{"Profile":"Square","Dimension_mm":"60x60","Wall_Thickness_mm":"2","Slit_Strip_Width_mm":"233.7","Weight_304_kg_per_m":"3.707","Weight_316L_kg_per_m":"3.730","Weight_430_kg_per_m":"3.623","Weight_6m_304_kg":"22.24","Weight_6m_316L_kg":"22.38","Weight_304_lb_per_ft":"2.491"},{"Profile":"Square","Dimension_mm":"60x60","Wall_Thickness_mm":"2.5","Slit_Strip_Width_mm":"232.1","Weight_304_kg_per_m":"4.602","Weight_316L_kg_per_m":"4.631","Weight_430_kg_per_m":"4.498","Weight_6m_304_kg":"27.61","Weight_6m_316L_kg":"27.79","Weight_304_lb_per_ft":"3.093"},{"Profile":"Square","Dimension_mm":"60x60","Wall_Thickness_mm":"3","Slit_Strip_Width_mm":"230.6","Weight_304_kg_per_m":"5.485","Weight_316L_kg_per_m":"5.520","Weight_430_kg_per_m":"5.361","Weight_6m_304_kg":"32.91","Weight_6m_316L_kg":"33.12","Weight_304_lb_per_ft":"3.686"},{"Profile":"Square","Dimension_mm":"75x75","Wall_Thickness_mm":"1.2","Slit_Strip_Width_mm":"296.2","Weight_304_kg_per_m":"2.819","Weight_316L_kg_per_m":"2.837","Weight_430_kg_per_m":"2.755","Weight_6m_304_kg":"16.91","Weight_6m_316L_kg":"17.02","Weight_304_lb_per_ft":"1.894"},{"Profile":"Square","Dimension_mm":"75x75","Wall_Thickness_mm":"1.5","Slit_Strip_Width_mm":"295.3","Weight_304_kg_per_m":"3.512","Weight_316L_kg_per_m":"3.535","Weight_430_kg_per_m":"3.433","Weight_6m_304_kg":"21.07","Weight_6m_316L_kg":"21.21","Weight_304_lb_per_ft":"2.360"},{"Profile":"Square","Dimension_mm":"75x75","Wall_Thickness_mm":"2","Slit_Strip_Width_mm":"293.7","Weight_304_kg_per_m":"4.658","Weight_316L_kg_per_m":"4.688","Weight_430_kg_per_m":"4.553","Weight_6m_304_kg":"27.95","Weight_6m_316L_kg":"28.13","Weight_304_lb_per_ft":"3.130"},{"Profile":"Square","Dimension_mm":"75x75","Wall_Thickness_mm":"2.5","Slit_Strip_Width_mm":"292.1","Weight_304_kg_per_m":"5.792","Weight_316L_kg_per_m":"5.828","Weight_430_kg_per_m":"5.660","Weight_6m_304_kg":"34.75","Weight_6m_316L_kg":"34.97","Weight_304_lb_per_ft":"3.892"},{"Profile":"Square","Dimension_mm":"75x75","Wall_Thickness_mm":"3","Slit_Strip_Width_mm":"290.6","Weight_304_kg_per_m":"6.913","Weight_316L_kg_per_m":"6.956","Weight_430_kg_per_m":"6.756","Weight_6m_304_kg":"41.48","Weight_6m_316L_kg":"41.74","Weight_304_lb_per_ft":"4.645"},{"Profile":"Square","Dimension_mm":"80x80","Wall_Thickness_mm":"1.2","Slit_Strip_Width_mm":"316.2","Weight_304_kg_per_m":"3.009","Weight_316L_kg_per_m":"3.028","Weight_430_kg_per_m":"2.941","Weight_6m_304_kg":"18.06","Weight_6m_316L_kg":"18.17","Weight_304_lb_per_ft":"2.022"},{"Profile":"Square","Dimension_mm":"80x80","Wall_Thickness_mm":"1.5","Slit_Strip_Width_mm":"315.3","Weight_304_kg_per_m":"3.750","Weight_316L_kg_per_m":"3.774","Weight_430_kg_per_m":"3.665","Weight_6m_304_kg":"22.50","Weight_6m_316L_kg":"22.64","Weight_304_lb_per_ft":"2.520"},{"Profile":"Square","Dimension_mm":"80x80","Wall_Thickness_mm":"2","Slit_Strip_Width_mm":"313.7","Weight_304_kg_per_m":"4.976","Weight_316L_kg_per_m":"5.007","Weight_430_kg_per_m":"4.863","Weight_6m_304_kg":"29.85","Weight_6m_316L_kg":"30.04","Weight_304_lb_per_ft":"3.343"},{"Profile":"Square","Dimension_mm":"80x80","Wall_Thickness_mm":"2.5","Slit_Strip_Width_mm":"312.1","Weight_304_kg_per_m":"6.188","Weight_316L_kg_per_m":"6.227","Weight_430_kg_per_m":"6.048","Weight_6m_304_kg":"37.13","Weight_6m_316L_kg":"37.36","Weight_304_lb_per_ft":"4.158"},{"Profile":"Square","Dimension_mm":"80x80","Wall_Thickness_mm":"3","Slit_Strip_Width_mm":"310.6","Weight_304_kg_per_m":"7.389","Weight_316L_kg_per_m":"7.435","Weight_430_kg_per_m":"7.221","Weight_6m_304_kg":"44.33","Weight_6m_316L_kg":"44.61","Weight_304_lb_per_ft":"4.965"},{"Profile":"Square","Dimension_mm":"100x100","Wall_Thickness_mm":"1.2","Slit_Strip_Width_mm":"396.2","Weight_304_kg_per_m":"3.771","Weight_316L_kg_per_m":"3.794","Weight_430_kg_per_m":"3.685","Weight_6m_304_kg":"22.62","Weight_6m_316L_kg":"22.77","Weight_304_lb_per_ft":"2.534"},{"Profile":"Square","Dimension_mm":"100x100","Wall_Thickness_mm":"1.5","Slit_Strip_Width_mm":"395.3","Weight_304_kg_per_m":"4.702","Weight_316L_kg_per_m":"4.732","Weight_430_kg_per_m":"4.595","Weight_6m_304_kg":"28.21","Weight_6m_316L_kg":"28.39","Weight_304_lb_per_ft":"3.160"},{"Profile":"Square","Dimension_mm":"100x100","Wall_Thickness_mm":"2","Slit_Strip_Width_mm":"393.7","Weight_304_kg_per_m":"6.244","Weight_316L_kg_per_m":"6.284","Weight_430_kg_per_m":"6.103","Weight_6m_304_kg":"37.47","Weight_6m_316L_kg":"37.70","Weight_304_lb_per_ft":"4.196"},{"Profile":"Square","Dimension_mm":"100x100","Wall_Thickness_mm":"2.5","Slit_Strip_Width_mm":"392.1","Weight_304_kg_per_m":"7.774","Weight_316L_kg_per_m":"7.823","Weight_430_kg_per_m":"7.598","Weight_6m_304_kg":"46.65","Weight_6m_316L_kg":"46.94","Weight_304_lb_per_ft":"5.224"},{"Profile":"Square","Dimension_mm":"100x100","Wall_Thickness_mm":"3","Slit_Strip_Width_mm":"390.6","Weight_304_kg_per_m":"9.292","Weight_316L_kg_per_m":"9.350","Weight_430_kg_per_m":"9.081","Weight_6m_304_kg":"55.75","Weight_6m_316L_kg":"56.10","Weight_304_lb_per_ft":"6.244"},{"Profile":"Rectangular","Dimension_mm":"20x10","Wall_Thickness_mm":"1","Slit_Strip_Width_mm":"56.9","Weight_304_kg_per_m":"0.451","Weight_316L_kg_per_m":"0.454","Weight_430_kg_per_m":"0.441","Weight_6m_304_kg":"2.71","Weight_6m_316L_kg":"2.72","Weight_304_lb_per_ft":"0.303"},{"Profile":"Rectangular","Dimension_mm":"20x10","Wall_Thickness_mm":"1.2","Slit_Strip_Width_mm":"56.2","Weight_304_kg_per_m":"0.535","Weight_316L_kg_per_m":"0.538","Weight_430_kg_per_m":"0.523","Weight_6m_304_kg":"3.21","Weight_6m_316L_kg":"3.23","Weight_304_lb_per_ft":"0.360"},{"Profile":"Rectangular","Dimension_mm":"20x10","Wall_Thickness_mm":"1.5","Slit_Strip_Width_mm":"55.3","Weight_304_kg_per_m":"0.658","Weight_316L_kg_per_m":"0.662","Weight_430_kg_per_m":"0.643","Weight_6m_304_kg":"3.95","Weight_6m_316L_kg":"3.97","Weight_304_lb_per_ft":"0.442"},{"Profile":"Rectangular","Dimension_mm":"20x10","Wall_Thickness_mm":"2","Slit_Strip_Width_mm":"53.7","Weight_304_kg_per_m":"0.852","Weight_316L_kg_per_m":"0.857","Weight_430_kg_per_m":"0.833","Weight_6m_304_kg":"5.11","Weight_6m_316L_kg":"5.14","Weight_304_lb_per_ft":"0.572"},{"Profile":"Rectangular","Dimension_mm":"30x15","Wall_Thickness_mm":"1","Slit_Strip_Width_mm":"86.9","Weight_304_kg_per_m":"0.689","Weight_316L_kg_per_m":"0.693","Weight_430_kg_per_m":"0.673","Weight_6m_304_kg":"4.13","Weight_6m_316L_kg":"4.16","Weight_304_lb_per_ft":"0.463"},{"Profile":"Rectangular","Dimension_mm":"30x15","Wall_Thickness_mm":"1.2","Slit_Strip_Width_mm":"86.2","Weight_304_kg_per_m":"0.821","Weight_316L_kg_per_m":"0.826","Weight_430_kg_per_m":"0.802","Weight_6m_304_kg":"4.92","Weight_6m_316L_kg":"4.95","Weight_304_lb_per_ft":"0.551"},{"Profile":"Rectangular","Dimension_mm":"30x15","Wall_Thickness_mm":"1.5","Slit_Strip_Width_mm":"85.3","Weight_304_kg_per_m":"1.014","Weight_316L_kg_per_m":"1.021","Weight_430_kg_per_m":"0.991","Weight_6m_304_kg":"6.09","Weight_6m_316L_kg":"6.13","Weight_304_lb_per_ft":"0.682"},{"Profile":"Rectangular","Dimension_mm":"30x15","Wall_Thickness_mm":"2","Slit_Strip_Width_mm":"83.7","Weight_304_kg_per_m":"1.328","Weight_316L_kg_per_m":"1.336","Weight_430_kg_per_m":"1.298","Weight_6m_304_kg":"7.97","Weight_6m_316L_kg":"8.02","Weight_304_lb_per_ft":"0.892"},{"Profile":"Rectangular","Dimension_mm":"40x20","Wall_Thickness_mm":"1","Slit_Strip_Width_mm":"116.9","Weight_304_kg_per_m":"0.927","Weight_316L_kg_per_m":"0.933","Weight_430_kg_per_m":"0.906","Weight_6m_304_kg":"5.56","Weight_6m_316L_kg":"5.60","Weight_304_lb_per_ft":"0.623"},{"Profile":"Rectangular","Dimension_mm":"40x20","Wall_Thickness_mm":"1.2","Slit_Strip_Width_mm":"116.2","Weight_304_kg_per_m":"1.106","Weight_316L_kg_per_m":"1.113","Weight_430_kg_per_m":"1.081","Weight_6m_304_kg":"6.64","Weight_6m_316L_kg":"6.68","Weight_304_lb_per_ft":"0.743"},{"Profile":"Rectangular","Dimension_mm":"40x20","Wall_Thickness_mm":"1.5","Slit_Strip_Width_mm":"115.3","Weight_304_kg_per_m":"1.371","Weight_316L_kg_per_m":"1.380","Weight_430_kg_per_m":"1.340","Weight_6m_304_kg":"8.23","Weight_6m_316L_kg":"8.28","Weight_304_lb_per_ft":"0.922"},{"Profile":"Rectangular","Dimension_mm":"40x20","Wall_Thickness_mm":"2","Slit_Strip_Width_mm":"113.7","Weight_304_kg_per_m":"1.804","Weight_316L_kg_per_m":"1.815","Weight_430_kg_per_m":"1.763","Weight_6m_304_kg":"10.82","Weight_6m_316L_kg":"10.89","Weight_304_lb_per_ft":"1.212"},{"Profile":"Rectangular","Dimension_mm":"40x20","Wall_Thickness_mm":"2.5","Slit_Strip_Width_mm":"112.1","Weight_304_kg_per_m":"2.223","Weight_316L_kg_per_m":"2.237","Weight_430_kg_per_m":"2.173","Weight_6m_304_kg":"13.34","Weight_6m_316L_kg":"13.42","Weight_304_lb_per_ft":"1.494"},{"Profile":"Rectangular","Dimension_mm":"40x20","Wall_Thickness_mm":"3","Slit_Strip_Width_mm":"110.6","Weight_304_kg_per_m":"2.631","Weight_316L_kg_per_m":"2.647","Weight_430_kg_per_m":"2.571","Weight_6m_304_kg":"15.78","Weight_6m_316L_kg":"15.88","Weight_304_lb_per_ft":"1.768"},{"Profile":"Rectangular","Dimension_mm":"50x25","Wall_Thickness_mm":"1","Slit_Strip_Width_mm":"146.9","Weight_304_kg_per_m":"1.165","Weight_316L_kg_per_m":"1.172","Weight_430_kg_per_m":"1.138","Weight_6m_304_kg":"6.99","Weight_6m_316L_kg":"7.03","Weight_304_lb_per_ft":"0.783"},{"Profile":"Rectangular","Dimension_mm":"50x25","Wall_Thickness_mm":"1.2","Slit_Strip_Width_mm":"146.2","Weight_304_kg_per_m":"1.392","Weight_316L_kg_per_m":"1.400","Weight_430_kg_per_m":"1.360","Weight_6m_304_kg":"8.35","Weight_6m_316L_kg":"8.40","Weight_304_lb_per_ft":"0.935"},{"Profile":"Rectangular","Dimension_mm":"50x25","Wall_Thickness_mm":"1.5","Slit_Strip_Width_mm":"145.3","Weight_304_kg_per_m":"1.728","Weight_316L_kg_per_m":"1.739","Weight_430_kg_per_m":"1.689","Weight_6m_304_kg":"10.37","Weight_6m_316L_kg":"10.43","Weight_304_lb_per_ft":"1.161"},{"Profile":"Rectangular","Dimension_mm":"50x25","Wall_Thickness_mm":"2","Slit_Strip_Width_mm":"143.7","Weight_304_kg_per_m":"2.279","Weight_316L_kg_per_m":"2.294","Weight_430_kg_per_m":"2.228","Weight_6m_304_kg":"13.68","Weight_6m_316L_kg":"13.76","Weight_304_lb_per_ft":"1.532"},{"Profile":"Rectangular","Dimension_mm":"50x25","Wall_Thickness_mm":"2.5","Slit_Strip_Width_mm":"142.1","Weight_304_kg_per_m":"2.818","Weight_316L_kg_per_m":"2.836","Weight_430_kg_per_m":"2.754","Weight_6m_304_kg":"16.91","Weight_6m_316L_kg":"17.01","Weight_304_lb_per_ft":"1.894"},{"Profile":"Rectangular","Dimension_mm":"50x25","Wall_Thickness_mm":"3","Slit_Strip_Width_mm":"140.6","Weight_304_kg_per_m":"3.344","Weight_316L_kg_per_m":"3.365","Weight_430_kg_per_m":"3.268","Weight_6m_304_kg":"20.07","Weight_6m_316L_kg":"20.19","Weight_304_lb_per_ft":"2.247"},{"Profile":"Rectangular","Dimension_mm":"60x30","Wall_Thickness_mm":"1","Slit_Strip_Width_mm":"176.9","Weight_304_kg_per_m":"1.402","Weight_316L_kg_per_m":"1.411","Weight_430_kg_per_m":"1.371","Weight_6m_304_kg":"8.41","Weight_6m_316L_kg":"8.47","Weight_304_lb_per_ft":"0.942"},{"Profile":"Rectangular","Dimension_mm":"60x30","Wall_Thickness_mm":"1.2","Slit_Strip_Width_mm":"176.2","Weight_304_kg_per_m":"1.677","Weight_316L_kg_per_m":"1.688","Weight_430_kg_per_m":"1.639","Weight_6m_304_kg":"10.06","Weight_6m_316L_kg":"10.13","Weight_304_lb_per_ft":"1.127"},{"Profile":"Rectangular","Dimension_mm":"60x30","Wall_Thickness_mm":"1.5","Slit_Strip_Width_mm":"175.3","Weight_304_kg_per_m":"2.085","Weight_316L_kg_per_m":"2.098","Weight_430_kg_per_m":"2.038","Weight_6m_304_kg":"12.51","Weight_6m_316L_kg":"12.59","Weight_304_lb_per_ft":"1.401"},{"Profile":"Rectangular","Dimension_mm":"60x30","Wall_Thickness_mm":"2","Slit_Strip_Width_mm":"173.7","Weight_304_kg_per_m":"2.755","Weight_316L_kg_per_m":"2.773","Weight_430_kg_per_m":"2.693","Weight_6m_304_kg":"16.53","Weight_6m_316L_kg":"16.64","Weight_304_lb_per_ft":"1.851"},{"Profile":"Rectangular","Dimension_mm":"60x30","Wall_Thickness_mm":"2.5","Slit_Strip_Width_mm":"172.1","Weight_304_kg_per_m":"3.413","Weight_316L_kg_per_m":"3.434","Weight_430_kg_per_m":"3.335","Weight_6m_304_kg":"20.48","Weight_6m_316L_kg":"20.61","Weight_304_lb_per_ft":"2.293"},{"Profile":"Rectangular","Dimension_mm":"60x30","Wall_Thickness_mm":"3","Slit_Strip_Width_mm":"170.6","Weight_304_kg_per_m":"4.058","Weight_316L_kg_per_m":"4.084","Weight_430_kg_per_m":"3.966","Weight_6m_304_kg":"24.35","Weight_6m_316L_kg":"24.50","Weight_304_lb_per_ft":"2.727"},{"Profile":"Rectangular","Dimension_mm":"60x40","Wall_Thickness_mm":"1","Slit_Strip_Width_mm":"196.9","Weight_304_kg_per_m":"1.561","Weight_316L_kg_per_m":"1.571","Weight_430_kg_per_m":"1.526","Weight_6m_304_kg":"9.37","Weight_6m_316L_kg":"9.43","Weight_304_lb_per_ft":"1.049"},{"Profile":"Rectangular","Dimension_mm":"60x40","Wall_Thickness_mm":"1.2","Slit_Strip_Width_mm":"196.2","Weight_304_kg_per_m":"1.867","Weight_316L_kg_per_m":"1.879","Weight_430_kg_per_m":"1.825","Weight_6m_304_kg":"11.20","Weight_6m_316L_kg":"11.27","Weight_304_lb_per_ft":"1.255"},{"Profile":"Rectangular","Dimension_mm":"60x40","Wall_Thickness_mm":"1.5","Slit_Strip_Width_mm":"195.3","Weight_304_kg_per_m":"2.323","Weight_316L_kg_per_m":"2.338","Weight_430_kg_per_m":"2.270","Weight_6m_304_kg":"13.94","Weight_6m_316L_kg":"14.03","Weight_304_lb_per_ft":"1.561"},{"Profile":"Rectangular","Dimension_mm":"60x40","Wall_Thickness_mm":"2","Slit_Strip_Width_mm":"193.7","Weight_304_kg_per_m":"3.072","Weight_316L_kg_per_m":"3.092","Weight_430_kg_per_m":"3.003","Weight_6m_304_kg":"18.43","Weight_6m_316L_kg":"18.55","Weight_304_lb_per_ft":"2.065"},{"Profile":"Rectangular","Dimension_mm":"60x40","Wall_Thickness_mm":"2.5","Slit_Strip_Width_mm":"192.1","Weight_304_kg_per_m":"3.809","Weight_316L_kg_per_m":"3.833","Weight_430_kg_per_m":"3.723","Weight_6m_304_kg":"22.86","Weight_6m_316L_kg":"23.00","Weight_304_lb_per_ft":"2.560"},{"Profile":"Rectangular","Dimension_mm":"60x40","Wall_Thickness_mm":"3","Slit_Strip_Width_mm":"190.6","Weight_304_kg_per_m":"4.534","Weight_316L_kg_per_m":"4.562","Weight_430_kg_per_m":"4.431","Weight_6m_304_kg":"27.20","Weight_6m_316L_kg":"27.37","Weight_304_lb_per_ft":"3.047"},{"Profile":"Rectangular","Dimension_mm":"80x40","Wall_Thickness_mm":"1.5","Slit_Strip_Width_mm":"235.3","Weight_304_kg_per_m":"2.799","Weight_316L_kg_per_m":"2.816","Weight_430_kg_per_m":"2.735","Weight_6m_304_kg":"16.79","Weight_6m_316L_kg":"16.90","Weight_304_lb_per_ft":"1.881"},{"Profile":"Rectangular","Dimension_mm":"80x40","Wall_Thickness_mm":"2","Slit_Strip_Width_mm":"233.7","Weight_304_kg_per_m":"3.707","Weight_316L_kg_per_m":"3.730","Weight_430_kg_per_m":"3.623","Weight_6m_304_kg":"22.24","Weight_6m_316L_kg":"22.38","Weight_304_lb_per_ft":"2.491"},{"Profile":"Rectangular","Dimension_mm":"80x40","Wall_Thickness_mm":"2.5","Slit_Strip_Width_mm":"232.1","Weight_304_kg_per_m":"4.602","Weight_316L_kg_per_m":"4.631","Weight_430_kg_per_m":"4.498","Weight_6m_304_kg":"27.61","Weight_6m_316L_kg":"27.79","Weight_304_lb_per_ft":"3.093"},{"Profile":"Rectangular","Dimension_mm":"80x40","Wall_Thickness_mm":"3","Slit_Strip_Width_mm":"230.6","Weight_304_kg_per_m":"5.485","Weight_316L_kg_per_m":"5.520","Weight_430_kg_per_m":"5.361","Weight_6m_304_kg":"32.91","Weight_6m_316L_kg":"33.12","Weight_304_lb_per_ft":"3.686"},{"Profile":"Rectangular","Dimension_mm":"100x50","Wall_Thickness_mm":"1.5","Slit_Strip_Width_mm":"295.3","Weight_304_kg_per_m":"3.512","Weight_316L_kg_per_m":"3.535","Weight_430_kg_per_m":"3.433","Weight_6m_304_kg":"21.07","Weight_6m_316L_kg":"21.21","Weight_304_lb_per_ft":"2.360"},{"Profile":"Rectangular","Dimension_mm":"100x50","Wall_Thickness_mm":"2","Slit_Strip_Width_mm":"293.7","Weight_304_kg_per_m":"4.658","Weight_316L_kg_per_m":"4.688","Weight_430_kg_per_m":"4.553","Weight_6m_304_kg":"27.95","Weight_6m_316L_kg":"28.13","Weight_304_lb_per_ft":"3.130"},{"Profile":"Rectangular","Dimension_mm":"100x50","Wall_Thickness_mm":"2.5","Slit_Strip_Width_mm":"292.1","Weight_304_kg_per_m":"5.792","Weight_316L_kg_per_m":"5.828","Weight_430_kg_per_m":"5.660","Weight_6m_304_kg":"34.75","Weight_6m_316L_kg":"34.97","Weight_304_lb_per_ft":"3.892"},{"Profile":"Rectangular","Dimension_mm":"100x50","Wall_Thickness_mm":"3","Slit_Strip_Width_mm":"290.6","Weight_304_kg_per_m":"6.913","Weight_316L_kg_per_m":"6.956","Weight_430_kg_per_m":"6.756","Weight_6m_304_kg":"41.48","Weight_6m_316L_kg":"41.74","Weight_304_lb_per_ft":"4.645"}];
+    const A312_DATA = [{"NPS":"1/2\"","OD_mm":"21.34","Schedule":"SCH 5S","Wall_Thickness_mm":"1.65","ID_mm":"18.04","Weight_304_kg_per_m":"0.809","Weight_316L_kg_per_m":"0.814","Weight_6m_304_kg":"4.86","Weight_6m_316L_kg":"4.89","Weight_304_lb_per_ft":"0.544"},{"NPS":"1/2\"","OD_mm":"21.34","Schedule":"SCH 10S","Wall_Thickness_mm":"2.11","ID_mm":"17.12","Weight_304_kg_per_m":"1.011","Weight_316L_kg_per_m":"1.017","Weight_6m_304_kg":"6.07","Weight_6m_316L_kg":"6.10","Weight_304_lb_per_ft":"0.679"},{"NPS":"1/2\"","OD_mm":"21.34","Schedule":"SCH 40S","Wall_Thickness_mm":"2.77","ID_mm":"15.80","Weight_304_kg_per_m":"1.281","Weight_316L_kg_per_m":"1.290","Weight_6m_304_kg":"7.69","Weight_6m_316L_kg":"7.74","Weight_304_lb_per_ft":"0.861"},{"NPS":"1/2\"","OD_mm":"21.34","Schedule":"SCH 80S","Wall_Thickness_mm":"3.73","ID_mm":"13.88","Weight_304_kg_per_m":"1.636","Weight_316L_kg_per_m":"1.647","Weight_6m_304_kg":"9.82","Weight_6m_316L_kg":"9.88","Weight_304_lb_per_ft":"1.100"},{"NPS":"3/4\"","OD_mm":"26.67","Schedule":"SCH 5S","Wall_Thickness_mm":"1.65","ID_mm":"23.37","Weight_304_kg_per_m":"1.028","Weight_316L_kg_per_m":"1.035","Weight_6m_304_kg":"6.17","Weight_6m_316L_kg":"6.21","Weight_304_lb_per_ft":"0.691"},{"NPS":"3/4\"","OD_mm":"26.67","Schedule":"SCH 10S","Wall_Thickness_mm":"2.11","ID_mm":"22.45","Weight_304_kg_per_m":"1.291","Weight_316L_kg_per_m":"1.299","Weight_6m_304_kg":"7.75","Weight_6m_316L_kg":"7.79","Weight_304_lb_per_ft":"0.868"},{"NPS":"3/4\"","OD_mm":"26.67","Schedule":"SCH 40S","Wall_Thickness_mm":"2.87","ID_mm":"20.93","Weight_304_kg_per_m":"1.702","Weight_316L_kg_per_m":"1.712","Weight_6m_304_kg":"10.21","Weight_6m_316L_kg":"10.27","Weight_304_lb_per_ft":"1.143"},{"NPS":"3/4\"","OD_mm":"26.67","Schedule":"SCH 80S","Wall_Thickness_mm":"3.91","ID_mm":"18.85","Weight_304_kg_per_m":"2.217","Weight_316L_kg_per_m":"2.231","Weight_6m_304_kg":"13.30","Weight_6m_316L_kg":"13.39","Weight_304_lb_per_ft":"1.490"},{"NPS":"1\"","OD_mm":"33.40","Schedule":"SCH 5S","Wall_Thickness_mm":"1.65","ID_mm":"30.10","Weight_304_kg_per_m":"1.305","Weight_316L_kg_per_m":"1.313","Weight_6m_304_kg":"7.83","Weight_6m_316L_kg":"7.88","Weight_304_lb_per_ft":"0.877"},{"NPS":"1\"","OD_mm":"33.40","Schedule":"SCH 10S","Wall_Thickness_mm":"2.77","ID_mm":"27.86","Weight_304_kg_per_m":"2.114","Weight_316L_kg_per_m":"2.127","Weight_6m_304_kg":"12.68","Weight_6m_316L_kg":"12.76","Weight_304_lb_per_ft":"1.420"},{"NPS":"1\"","OD_mm":"33.40","Schedule":"SCH 40S","Wall_Thickness_mm":"3.38","ID_mm":"26.64","Weight_304_kg_per_m":"2.528","Weight_316L_kg_per_m":"2.544","Weight_6m_304_kg":"15.17","Weight_6m_316L_kg":"15.26","Weight_304_lb_per_ft":"1.699"},{"NPS":"1\"","OD_mm":"33.40","Schedule":"SCH 80S","Wall_Thickness_mm":"4.55","ID_mm":"24.30","Weight_304_kg_per_m":"3.270","Weight_316L_kg_per_m":"3.291","Weight_6m_304_kg":"19.62","Weight_6m_316L_kg":"19.75","Weight_304_lb_per_ft":"2.198"},{"NPS":"1-1/4\"","OD_mm":"42.16","Schedule":"SCH 5S","Wall_Thickness_mm":"1.65","ID_mm":"38.86","Weight_304_kg_per_m":"1.665","Weight_316L_kg_per_m":"1.676","Weight_6m_304_kg":"9.99","Weight_6m_316L_kg":"10.05","Weight_304_lb_per_ft":"1.119"},{"NPS":"1-1/4\"","OD_mm":"42.16","Schedule":"SCH 10S","Wall_Thickness_mm":"2.77","ID_mm":"36.62","Weight_304_kg_per_m":"2.718","Weight_316L_kg_per_m":"2.735","Weight_6m_304_kg":"16.31","Weight_6m_316L_kg":"16.41","Weight_304_lb_per_ft":"1.827"},{"NPS":"1-1/4\"","OD_mm":"42.16","Schedule":"SCH 40S","Wall_Thickness_mm":"3.56","ID_mm":"35.04","Weight_304_kg_per_m":"3.423","Weight_316L_kg_per_m":"3.445","Weight_6m_304_kg":"20.54","Weight_6m_316L_kg":"20.67","Weight_304_lb_per_ft":"2.300"},{"NPS":"1-1/4\"","OD_mm":"42.16","Schedule":"SCH 80S","Wall_Thickness_mm":"4.85","ID_mm":"32.46","Weight_304_kg_per_m":"4.508","Weight_316L_kg_per_m":"4.536","Weight_6m_304_kg":"27.05","Weight_6m_316L_kg":"27.22","Weight_304_lb_per_ft":"3.029"},{"NPS":"1-1/2\"","OD_mm":"48.26","Schedule":"SCH 5S","Wall_Thickness_mm":"1.65","ID_mm":"44.96","Weight_304_kg_per_m":"1.916","Weight_316L_kg_per_m":"1.928","Weight_6m_304_kg":"11.50","Weight_6m_316L_kg":"11.57","Weight_304_lb_per_ft":"1.287"},{"NPS":"1-1/2\"","OD_mm":"48.26","Schedule":"SCH 10S","Wall_Thickness_mm":"2.77","ID_mm":"42.72","Weight_304_kg_per_m":"3.139","Weight_316L_kg_per_m":"3.159","Weight_6m_304_kg":"18.84","Weight_6m_316L_kg":"18.95","Weight_304_lb_per_ft":"2.109"},{"NPS":"1-1/2\"","OD_mm":"48.26","Schedule":"SCH 40S","Wall_Thickness_mm":"3.68","ID_mm":"40.90","Weight_304_kg_per_m":"4.087","Weight_316L_kg_per_m":"4.113","Weight_6m_304_kg":"24.52","Weight_6m_316L_kg":"24.68","Weight_304_lb_per_ft":"2.746"},{"NPS":"1-1/2\"","OD_mm":"48.26","Schedule":"SCH 80S","Wall_Thickness_mm":"5.08","ID_mm":"38.10","Weight_304_kg_per_m":"5.465","Weight_316L_kg_per_m":"5.499","Weight_6m_304_kg":"32.79","Weight_6m_316L_kg":"33.00","Weight_304_lb_per_ft":"3.672"},{"NPS":"2\"","OD_mm":"60.33","Schedule":"SCH 5S","Wall_Thickness_mm":"1.65","ID_mm":"57.03","Weight_304_kg_per_m":"2.412","Weight_316L_kg_per_m":"2.427","Weight_6m_304_kg":"14.47","Weight_6m_316L_kg":"14.56","Weight_304_lb_per_ft":"1.621"},{"NPS":"2\"","OD_mm":"60.33","Schedule":"SCH 10S","Wall_Thickness_mm":"2.77","ID_mm":"54.79","Weight_304_kg_per_m":"3.972","Weight_316L_kg_per_m":"3.997","Weight_6m_304_kg":"23.83","Weight_6m_316L_kg":"23.98","Weight_304_lb_per_ft":"2.669"},{"NPS":"2\"","OD_mm":"60.33","Schedule":"SCH 40S","Wall_Thickness_mm":"3.91","ID_mm":"52.51","Weight_304_kg_per_m":"5.496","Weight_316L_kg_per_m":"5.530","Weight_6m_304_kg":"32.97","Weight_6m_316L_kg":"33.18","Weight_304_lb_per_ft":"3.693"},{"NPS":"2\"","OD_mm":"60.33","Schedule":"SCH 80S","Wall_Thickness_mm":"5.54","ID_mm":"49.25","Weight_304_kg_per_m":"7.562","Weight_316L_kg_per_m":"7.610","Weight_6m_304_kg":"45.37","Weight_6m_316L_kg":"45.66","Weight_304_lb_per_ft":"5.081"},{"NPS":"2-1/2\"","OD_mm":"73.03","Schedule":"SCH 5S","Wall_Thickness_mm":"2.11","ID_mm":"68.81","Weight_304_kg_per_m":"3.728","Weight_316L_kg_per_m":"3.751","Weight_6m_304_kg":"22.37","Weight_6m_316L_kg":"22.51","Weight_304_lb_per_ft":"2.505"},{"NPS":"2-1/2\"","OD_mm":"73.03","Schedule":"SCH 10S","Wall_Thickness_mm":"3.05","ID_mm":"66.93","Weight_304_kg_per_m":"5.317","Weight_316L_kg_per_m":"5.351","Weight_6m_304_kg":"31.90","Weight_6m_316L_kg":"32.11","Weight_304_lb_per_ft":"3.573"},{"NPS":"2-1/2\"","OD_mm":"73.03","Schedule":"SCH 40S","Wall_Thickness_mm":"5.16","ID_mm":"62.71","Weight_304_kg_per_m":"8.725","Weight_316L_kg_per_m":"8.780","Weight_6m_304_kg":"52.35","Weight_6m_316L_kg":"52.68","Weight_304_lb_per_ft":"5.863"},{"NPS":"2-1/2\"","OD_mm":"73.03","Schedule":"SCH 80S","Wall_Thickness_mm":"7.01","ID_mm":"59.01","Weight_304_kg_per_m":"11.530","Weight_316L_kg_per_m":"11.602","Weight_6m_304_kg":"69.18","Weight_6m_316L_kg":"69.61","Weight_304_lb_per_ft":"7.748"},{"NPS":"3\"","OD_mm":"88.90","Schedule":"SCH 5S","Wall_Thickness_mm":"2.11","ID_mm":"84.68","Weight_304_kg_per_m":"4.562","Weight_316L_kg_per_m":"4.591","Weight_6m_304_kg":"27.37","Weight_6m_316L_kg":"27.55","Weight_304_lb_per_ft":"3.066"},{"NPS":"3\"","OD_mm":"88.90","Schedule":"SCH 10S","Wall_Thickness_mm":"3.05","ID_mm":"82.80","Weight_304_kg_per_m":"6.523","Weight_316L_kg_per_m":"6.564","Weight_6m_304_kg":"39.14","Weight_6m_316L_kg":"39.39","Weight_304_lb_per_ft":"4.383"},{"NPS":"3\"","OD_mm":"88.90","Schedule":"SCH 40S","Wall_Thickness_mm":"5.49","ID_mm":"77.92","Weight_304_kg_per_m":"11.408","Weight_316L_kg_per_m":"11.480","Weight_6m_304_kg":"68.45","Weight_6m_316L_kg":"68.88","Weight_304_lb_per_ft":"7.666"},{"NPS":"3\"","OD_mm":"88.90","Schedule":"SCH 80S","Wall_Thickness_mm":"7.62","ID_mm":"73.66","Weight_304_kg_per_m":"15.430","Weight_316L_kg_per_m":"15.527","Weight_6m_304_kg":"92.58","Weight_6m_316L_kg":"93.16","Weight_304_lb_per_ft":"10.368"},{"NPS":"4\"","OD_mm":"114.30","Schedule":"SCH 5S","Wall_Thickness_mm":"2.11","ID_mm":"110.08","Weight_304_kg_per_m":"5.897","Weight_316L_kg_per_m":"5.935","Weight_6m_304_kg":"35.38","Weight_6m_316L_kg":"35.61","Weight_304_lb_per_ft":"3.963"},{"NPS":"4\"","OD_mm":"114.30","Schedule":"SCH 10S","Wall_Thickness_mm":"3.05","ID_mm":"108.20","Weight_304_kg_per_m":"8.453","Weight_316L_kg_per_m":"8.507","Weight_6m_304_kg":"50.72","Weight_6m_316L_kg":"51.04","Weight_304_lb_per_ft":"5.680"},{"NPS":"4\"","OD_mm":"114.30","Schedule":"SCH 40S","Wall_Thickness_mm":"6.02","ID_mm":"102.26","Weight_304_kg_per_m":"16.239","Weight_316L_kg_per_m":"16.342","Weight_6m_304_kg":"97.44","Weight_6m_316L_kg":"98.05","Weight_304_lb_per_ft":"10.912"},{"NPS":"4\"","OD_mm":"114.30","Schedule":"SCH 80S","Wall_Thickness_mm":"8.56","ID_mm":"97.18","Weight_304_kg_per_m":"22.549","Weight_316L_kg_per_m":"22.692","Weight_6m_304_kg":"135.30","Weight_6m_316L_kg":"136.15","Weight_304_lb_per_ft":"15.153"},{"NPS":"5\"","OD_mm":"141.30","Schedule":"SCH 5S","Wall_Thickness_mm":"2.77","ID_mm":"135.76","Weight_304_kg_per_m":"9.560","Weight_316L_kg_per_m":"9.620","Weight_6m_304_kg":"57.36","Weight_6m_316L_kg":"57.72","Weight_304_lb_per_ft":"6.424"},{"NPS":"5\"","OD_mm":"141.30","Schedule":"SCH 10S","Wall_Thickness_mm":"3.40","ID_mm":"134.50","Weight_304_kg_per_m":"11.681","Weight_316L_kg_per_m":"11.754","Weight_6m_304_kg":"70.08","Weight_6m_316L_kg":"70.53","Weight_304_lb_per_ft":"7.849"},{"NPS":"5\"","OD_mm":"141.30","Schedule":"SCH 40S","Wall_Thickness_mm":"6.55","ID_mm":"128.20","Weight_304_kg_per_m":"21.988","Weight_316L_kg_per_m":"22.127","Weight_6m_304_kg":"131.93","Weight_6m_316L_kg":"132.76","Weight_304_lb_per_ft":"14.776"},{"NPS":"5\"","OD_mm":"141.30","Schedule":"SCH 80S","Wall_Thickness_mm":"9.53","ID_mm":"122.24","Weight_304_kg_per_m":"31.285","Weight_316L_kg_per_m":"31.482","Weight_6m_304_kg":"187.71","Weight_6m_316L_kg":"188.89","Weight_304_lb_per_ft":"21.022"},{"NPS":"6\"","OD_mm":"168.28","Schedule":"SCH 5S","Wall_Thickness_mm":"2.77","ID_mm":"162.74","Weight_304_kg_per_m":"11.422","Weight_316L_kg_per_m":"11.494","Weight_6m_304_kg":"68.53","Weight_6m_316L_kg":"68.96","Weight_304_lb_per_ft":"7.675"},{"NPS":"6\"","OD_mm":"168.28","Schedule":"SCH 10S","Wall_Thickness_mm":"3.40","ID_mm":"161.48","Weight_304_kg_per_m":"13.966","Weight_316L_kg_per_m":"14.054","Weight_6m_304_kg":"83.80","Weight_6m_316L_kg":"84.32","Weight_304_lb_per_ft":"9.385"},{"NPS":"6\"","OD_mm":"168.28","Schedule":"SCH 40S","Wall_Thickness_mm":"7.11","ID_mm":"154.06","Weight_304_kg_per_m":"28.548","Weight_316L_kg_per_m":"28.728","Weight_6m_304_kg":"171.29","Weight_6m_316L_kg":"172.37","Weight_304_lb_per_ft":"19.183"},{"NPS":"6\"","OD_mm":"168.28","Schedule":"SCH 80S","Wall_Thickness_mm":"10.97","ID_mm":"146.34","Weight_304_kg_per_m":"42.992","Weight_316L_kg_per_m":"43.263","Weight_6m_304_kg":"257.95","Weight_6m_316L_kg":"259.58","Weight_304_lb_per_ft":"28.889"},{"NPS":"8\"","OD_mm":"219.08","Schedule":"SCH 5S","Wall_Thickness_mm":"2.77","ID_mm":"213.54","Weight_304_kg_per_m":"14.927","Weight_316L_kg_per_m":"15.021","Weight_6m_304_kg":"89.56","Weight_6m_316L_kg":"90.13","Weight_304_lb_per_ft":"10.031"},{"NPS":"8\"","OD_mm":"219.08","Schedule":"SCH 10S","Wall_Thickness_mm":"3.76","ID_mm":"211.56","Weight_304_kg_per_m":"20.170","Weight_316L_kg_per_m":"20.297","Weight_6m_304_kg":"121.02","Weight_6m_316L_kg":"121.78","Weight_304_lb_per_ft":"13.553"},{"NPS":"8\"","OD_mm":"219.08","Schedule":"SCH 40S","Wall_Thickness_mm":"8.18","ID_mm":"202.72","Weight_304_kg_per_m":"42.979","Weight_316L_kg_per_m":"43.250","Weight_6m_304_kg":"257.87","Weight_6m_316L_kg":"259.50","Weight_304_lb_per_ft":"28.880"},{"NPS":"8\"","OD_mm":"219.08","Schedule":"SCH 80S","Wall_Thickness_mm":"12.70","ID_mm":"193.68","Weight_304_kg_per_m":"65.297","Weight_316L_kg_per_m":"65.709","Weight_6m_304_kg":"391.78","Weight_6m_316L_kg":"394.25","Weight_304_lb_per_ft":"43.878"},{"NPS":"10\"","OD_mm":"273.05","Schedule":"SCH 5S","Wall_Thickness_mm":"3.40","ID_mm":"266.25","Weight_304_kg_per_m":"22.840","Weight_316L_kg_per_m":"22.984","Weight_6m_304_kg":"137.04","Weight_6m_316L_kg":"137.91","Weight_304_lb_per_ft":"15.348"},{"NPS":"10\"","OD_mm":"273.05","Schedule":"SCH 10S","Wall_Thickness_mm":"4.19","ID_mm":"264.67","Weight_304_kg_per_m":"28.065","Weight_316L_kg_per_m":"28.242","Weight_6m_304_kg":"168.39","Weight_6m_316L_kg":"169.45","Weight_304_lb_per_ft":"18.859"},{"NPS":"10\"","OD_mm":"273.05","Schedule":"SCH 40S","Wall_Thickness_mm":"9.27","ID_mm":"254.51","Weight_304_kg_per_m":"60.918","Weight_316L_kg_per_m":"61.302","Weight_6m_304_kg":"365.51","Weight_6m_316L_kg":"367.81","Weight_304_lb_per_ft":"40.935"},{"NPS":"10\"","OD_mm":"273.05","Schedule":"SCH 80S","Wall_Thickness_mm":"12.70","ID_mm":"247.65","Weight_304_kg_per_m":"82.373","Weight_316L_kg_per_m":"82.892","Weight_6m_304_kg":"494.24","Weight_6m_316L_kg":"497.35","Weight_304_lb_per_ft":"55.352"},{"NPS":"12\"","OD_mm":"323.85","Schedule":"SCH 5S","Wall_Thickness_mm":"3.96","ID_mm":"315.93","Weight_304_kg_per_m":"31.559","Weight_316L_kg_per_m":"31.758","Weight_6m_304_kg":"189.35","Weight_6m_316L_kg":"190.55","Weight_304_lb_per_ft":"21.206"},{"NPS":"12\"","OD_mm":"323.85","Schedule":"SCH 10S","Wall_Thickness_mm":"4.57","ID_mm":"314.71","Weight_304_kg_per_m":"36.351","Weight_316L_kg_per_m":"36.580","Weight_6m_304_kg":"218.10","Weight_6m_316L_kg":"219.48","Weight_304_lb_per_ft":"24.426"},{"NPS":"12\"","OD_mm":"323.85","Schedule":"SCH 40S","Wall_Thickness_mm":"9.53","ID_mm":"304.79","Weight_304_kg_per_m":"74.626","Weight_316L_kg_per_m":"75.096","Weight_6m_304_kg":"447.75","Weight_6m_316L_kg":"450.58","Weight_304_lb_per_ft":"50.146"},{"NPS":"12\"","OD_mm":"323.85","Schedule":"SCH 80S","Wall_Thickness_mm":"12.70","ID_mm":"298.45","Weight_304_kg_per_m":"98.446","Weight_316L_kg_per_m":"99.066","Weight_6m_304_kg":"590.67","Weight_6m_316L_kg":"594.40","Weight_304_lb_per_ft":"66.152"}];
+    const GRADES_DATA = [{"grade":"201","availability":"Stocked","uns":"S20100","en_equivalent":"1.4372","structure":"Austenitic (Cr-Mn-Ni)","density_g_cm3":7.93,"magnetic":"Non-magnetic (annealed)","composition_wt_pct":{"Cr":"16.0-18.0","Ni":"3.5-5.5","Mn":"5.5-7.5","Mo":"0","C_max":0.15},"mechanical_min":{"tensile_MPa":515,"yield_02_MPa":260,"elongation_pct":40},"pren_approx":"16-18","coastal_suitability":"Not recommended (Indoor dry use only)","recommended_environment":"Dry indoor decorative tubing, furniture frames, non-coastal interior handrails"},{"grade":"304","availability":"Stocked","uns":"S30400","en_equivalent":"1.4301","structure":"Austenitic (Cr-Ni)","density_g_cm3":7.93,"magnetic":"Non-magnetic (annealed)","composition_wt_pct":{"Cr":"18.0-20.0","Ni":"8.0-10.5","Mn_max":2.0,"Mo":"0","C_max":0.08},"mechanical_min":{"tensile_MPa":515,"yield_02_MPa":205,"elongation_pct":40},"pren_approx":"18-20","coastal_suitability":"Moderate (>5 km inland from saltwater)","recommended_environment":"General architectural tubing, urban outdoor railings (>5 km from coast), food-contact & industrial welded piping"},{"grade":"316","availability":"Stocked","uns":"S31600","en_equivalent":"1.4401","structure":"Austenitic (Cr-Ni-Mo)","density_g_cm3":7.98,"magnetic":"Non-magnetic (annealed)","composition_wt_pct":{"Cr":"16.0-18.0","Ni":"10.0-14.0","Mn_max":2.0,"Mo":"2.0-3.0","C_max":0.08},"mechanical_min":{"tensile_MPa":515,"yield_02_MPa":205,"elongation_pct":40},"pren_approx":"23-28","coastal_suitability":"High (Marine & coastal environments)","recommended_environment":"Marine hardware, coastal architectural balustrades, chloride-exposed process piping"},{"grade":"316L","availability":"Stocked","uns":"S31603","en_equivalent":"1.4404","structure":"Austenitic (Cr-Ni-Mo, Low Carbon)","density_g_cm3":7.98,"magnetic":"Non-magnetic (annealed)","composition_wt_pct":{"Cr":"16.0-18.0","Ni":"10.0-14.0","Mn_max":2.0,"Mo":"2.0-3.0","C_max":0.03},"mechanical_min":{"tensile_MPa":485,"yield_02_MPa":170,"elongation_pct":40},"pren_approx":"23-28","coastal_suitability":"Best (<5 km from sea, splash zones & pools)","recommended_environment":"Coastal & marine architecture (<5 km from sea), swimming pool railings, welded assemblies requiring intergranular corrosion resistance"},{"grade":"430","availability":"Stocked","uns":"S43000","en_equivalent":"1.4016","structure":"Ferritic (Cr, Magnetic)","density_g_cm3":7.75,"magnetic":"Magnetic","composition_wt_pct":{"Cr":"16.0-18.0","Ni_max":0.75,"Mn_max":1.0,"Mo":"0","C_max":0.12},"mechanical_min":{"tensile_MPa":450,"yield_02_MPa":205,"elongation_pct":22},"pren_approx":"16-18","coastal_suitability":"Low (Dry indoor & mild atmospheres)","recommended_environment":"Indoor architectural trim, appliance components, nickel-free cost-stable ferritic tubing"},{"grade":"304L","availability":"Custom Mill Order","uns":"S30403","en_equivalent":"1.4307","structure":"Austenitic (Low Carbon)","density_g_cm3":7.93,"magnetic":"Non-magnetic (annealed)","composition_wt_pct":{"Cr":"18.0-20.0","Ni":"8.0-12.0","Mn_max":2.0,"Mo":"0","C_max":0.03},"mechanical_min":{"tensile_MPa":485,"yield_02_MPa":170,"elongation_pct":40},"pren_approx":"18-20","coastal_suitability":"Moderate (>5 km inland, heavy weld fabrication)","recommended_environment":"Heavy-section welded process lines requiring low-carbon sensitization resistance"},{"grade":"321","availability":"Custom Mill Order","uns":"S32100","en_equivalent":"1.4541","structure":"Austenitic (Ti-Stabilized)","density_g_cm3":7.92,"magnetic":"Non-magnetic (annealed)","composition_wt_pct":{"Cr":"17.0-19.0","Ni":"9.0-12.0","Mn_max":2.0,"Mo":"0","C_max":0.08},"mechanical_min":{"tensile_MPa":515,"yield_02_MPa":205,"elongation_pct":40},"pren_approx":"17-19","coastal_suitability":"High-temperature service (425-815 C)","recommended_environment":"Thermal exhaust, heat exchangers, elevated-temperature welded tubing"},{"grade":"2205","availability":"Custom Mill Order","uns":"S32205","en_equivalent":"1.4462","structure":"Duplex (Austenitic-Ferritic)","density_g_cm3":7.8,"magnetic":"Slightly magnetic","composition_wt_pct":{"Cr":"22.0-23.0","Ni":"4.5-6.5","Mn_max":2.0,"Mo":"3.0-3.5","C_max":0.03},"mechanical_min":{"tensile_MPa":655,"yield_02_MPa":450,"elongation_pct":25},"pren_approx":"34-36","coastal_suitability":"Superior (Offshore, desalination & high-chloride)","recommended_environment":"Offshore structures, brackish/seawater piping, high-strength chloride stress-corrosion service"}];
+
+    let currentShape = 'round';
+    let currentUnit = 'metric';
+    let bomItems = [];
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
     }
-    function calc() {
-      const s = document.getElementById('shape').value;
-      const rho = parseFloat(document.getElementById('grade').value) || 7.93;
-      const t = parseFloat(document.getElementById('wall').value) || 0;
-      const len = parseFloat(document.getElementById('len').value) || 6;
-      const qty = parseFloat(document.getElementById('qty').value) || 1;
-      let kgm = 0;
-      if (s === 'round') {
-        const od = parseFloat(document.getElementById('od').value) || 0;
-        if (od > t && t > 0) kgm = (od - t) * t * Math.PI * rho / 1000;
+
+    function setShape(shape) {
+      currentShape = shape;
+      document.querySelectorAll('[data-shape]').forEach(b => b.classList.toggle('active', b.dataset.shape === shape));
+      document.getElementById('od-wrap').style.display = shape === 'round' ? 'flex' : 'none';
+      document.getElementById('a-wrap').style.display = shape === 'round' ? 'none' : 'flex';
+      document.getElementById('b-wrap').style.display = shape === 'rect' ? 'flex' : 'none';
+      document.getElementById('labelA').innerHTML = (shape === 'square' ? 'Side Width (A = B)' : 'Side A (Height)') + ' <span class="unit-tag dim-u">' + (currentUnit === 'metric' ? 'mm' : 'in') + '</span>';
+      calc();
+    }
+
+    function setUnit(unit) {
+      if (unit === currentUnit) return;
+      const toImp = unit === 'imperial';
+      const dimFactor = toImp ? 1 / 25.4 : 25.4;
+      const lenFactor = toImp ? 3.28084 : 1 / 3.28084;
+      ['od', 'sideA', 'sideB', 'wall'].forEach(id => {
+        const el = document.getElementById(id);
+        const v = parseFloat(el.value);
+        if (!isNaN(v)) el.value = (v * dimFactor).toFixed(toImp ? 3 : 2);
+      });
+      const lenEl = document.getElementById('len');
+      const lv = parseFloat(lenEl.value);
+      if (!isNaN(lv)) lenEl.value = (lv * lenFactor).toFixed(2);
+
+      currentUnit = unit;
+      document.querySelectorAll('[data-unit]').forEach(b => b.classList.toggle('active', b.dataset.unit === unit));
+      document.querySelectorAll('.dim-u').forEach(el => el.textContent = toImp ? 'in' : 'mm');
+      document.querySelectorAll('.len-u').forEach(el => el.textContent = toImp ? 'ft' : 'm');
+      calc();
+    }
+
+    function setQuickLen(meters) {
+      const el = document.getElementById('len');
+      el.value = currentUnit === 'imperial' ? (meters * 3.28084).toFixed(2) : meters.toFixed(1);
+      calc();
+    }
+
+    function applyBwg() {
+      const mm = parseFloat(document.getElementById('bwg').value);
+      if (!mm) return;
+      document.getElementById('wall').value = currentUnit === 'imperial' ? (mm / 25.4).toFixed(3) : mm.toFixed(2);
+      calc();
+    }
+
+    function syncStandard() {
+      calc();
+    }
+
+    function applyPreset() {
+      const val = document.getElementById('preset').value;
+      if (!val) return;
+      if (currentUnit !== 'metric') setUnit('metric');
+      const parts = val.split(',');
+      setShape(parts[0]);
+      if (parts[0] === 'round') {
+        document.getElementById('od').value = parts[1];
+        document.getElementById('wall').value = parts[2];
+        document.getElementById('std').value = parts[3] || 'ASTM A554';
+      } else if (parts[0] === 'square') {
+        document.getElementById('sideA').value = parts[1];
+        document.getElementById('wall').value = parts[2];
+        document.getElementById('std').value = parts[3] || 'ASTM A554';
       } else {
-        const a = parseFloat(document.getElementById('sideA').value) || 0;
-        const b = parseFloat(document.getElementById('sideB').value) || 0;
-        if (a > 0 && b > 0 && t > 0) kgm = (2 * (a + b) - Math.PI * t) * t * rho / 1000;
+        document.getElementById('sideA').value = parts[1];
+        document.getElementById('sideB').value = parts[2];
+        document.getElementById('wall').value = parts[3];
+        document.getElementById('std').value = parts[4] || 'ASTM A554';
       }
-      const lbft = kgm * 0.671969;
-      const pc = kgm * len;
-      const tot = pc * qty;
-      document.getElementById('out-kgm').textContent = kgm.toFixed(3) + ' kg/m';
-      document.getElementById('out-lbft').textContent = lbft.toFixed(3) + ' lb/ft';
-      document.getElementById('out-pc').textContent = pc.toFixed(2) + ' kg';
-      document.getElementById('out-tot').textContent = tot.toFixed(2) + ' kg (' + (tot/1000).toFixed(3) + ' MT)';
+      document.getElementById('bwg').value = '';
+      calc();
     }
+
+    function getInputsMetric() {
+      const dimMult = currentUnit === 'imperial' ? 25.4 : 1;
+      const lenMult = currentUnit === 'imperial' ? 0.3048 : 1;
+      const gradeSel = document.getElementById('grade');
+      const opt = gradeSel.selectedOptions[0];
+      const grade = gradeSel.value;
+      const rho = parseFloat(opt.dataset.rho) || 7.93;
+      const avail = opt.dataset.avail || 'Stocked';
+      const std = document.getElementById('std').value;
+      const finish = document.getElementById('finish').value;
+      const od = (parseFloat(document.getElementById('od').value) || 0) * dimMult;
+      const a = (parseFloat(document.getElementById('sideA').value) || 0) * dimMult;
+      const b = currentShape === 'square' ? a : (parseFloat(document.getElementById('sideB').value) || 0) * dimMult;
+      const t = (parseFloat(document.getElementById('wall').value) || 0) * dimMult;
+      const len = (parseFloat(document.getElementById('len').value) || 6) * lenMult;
+      const qty = Math.max(1, parseInt(document.getElementById('qty').value, 10) || 1);
+      const tol = std === 'ASTM A312' ? 0.125 : 0.10;
+      return { shape: currentShape, grade, rho, avail, std, finish, od, a, b, t, len, qty, tol };
+    }
+
+    function computeMetrics(inp) {
+      let kgm = 0, stripW = 0, idStr = '0.00 mm', volPc = 0;
+      if (inp.shape === 'round') {
+        if (inp.od > 2 * inp.t && inp.t > 0) {
+          kgm = (inp.od - inp.t) * inp.t * Math.PI * inp.rho / 1000;
+          stripW = (inp.od - inp.t) * Math.PI;
+          idStr = (inp.od - 2 * inp.t).toFixed(2) + ' mm';
+          volPc = Math.pow(inp.od / 1000, 2) * inp.len;
+        }
+      } else {
+        if (inp.a > 2 * inp.t && inp.b > 2 * inp.t && inp.t > 0) {
+          kgm = (2 * (inp.a + inp.b) - Math.PI * inp.t) * inp.t * inp.rho / 1000;
+          stripW = 2 * (inp.a + inp.b) - Math.PI * inp.t;
+          idStr = (inp.a - 2 * inp.t).toFixed(1) + ' x ' + (inp.b - 2 * inp.t).toFixed(1) + ' mm';
+          volPc = (inp.a / 1000) * (inp.b / 1000) * inp.len * 1.08;
+        }
+      }
+      const pcKg = kgm * inp.len;
+      const totKg = pcKg * inp.qty;
+      const totVol = volPc * inp.qty;
+      return { kgm, stripW, idStr, pcKg, totKg, volPc, totVol };
+    }
+
+    function calc() {
+      const inp = getInputsMetric();
+      const res = computeMetrics(inp);
+      document.getElementById('rho-tag').textContent = inp.rho.toFixed(2) + ' g/cm\u00B3';
+
+      const shapeLabel = inp.shape === 'round' ? 'Round' : (inp.shape === 'square' ? 'Square' : 'Rectangular');
+      document.getElementById('spec-summary').textContent = shapeLabel + ' \u00B7 ' + inp.grade + ' \u00B7 ' + inp.std;
+
+      const lbft = res.kgm * 0.671968975;
+      const totMt = res.totKg / 1000;
+      const totLb = res.totKg * 2.2046226;
+      const pcLb = res.pcKg * 2.2046226;
+
+      document.getElementById('out-tot-kg').textContent = res.totKg.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' kg';
+      document.getElementById('out-tot-mt').textContent = totMt.toFixed(3) + ' MT \u00B7 ' + totLb.toLocaleString('en-US', { maximumFractionDigits: 1 }) + ' lb';
+      document.getElementById('out-kgm').textContent = res.kgm.toFixed(3) + ' kg/m';
+      document.getElementById('out-lbft').textContent = lbft.toFixed(3) + ' lb/ft';
+      document.getElementById('out-pc').textContent = res.pcKg.toFixed(2) + ' kg';
+      document.getElementById('out-pc-lb').textContent = pcLb.toFixed(2) + ' lb / pc';
+
+      document.getElementById('id-label').textContent = inp.shape === 'round' ? 'Inner Diameter (ID)' : 'Inner Cavity (A-2t x B-2t)';
+      document.getElementById('out-id').textContent = res.idStr;
+      document.getElementById('out-strip').textContent = res.stripW.toFixed(1) + ' mm';
+
+      const lowKg = res.totKg * (1 - inp.tol);
+      const highKg = inp.std === 'ASTM A312' ? res.totKg : res.totKg * (1 + inp.tol);
+      document.getElementById('out-tol').textContent = lowKg.toFixed(1) + ' \u2013 ' + highKg.toFixed(1) + ' kg';
+      document.getElementById('out-tol-note').textContent = inp.std === 'ASTM A312' ? 'ASTM A312 -12.5% min wall' : inp.std + ' \u00B110% wall';
+
+      document.getElementById('out-vol').textContent = res.totVol.toFixed(2) + ' m\u00B3';
+      document.getElementById('out-len-tot').textContent = (inp.len * inp.qty).toLocaleString('en-US', { maximumFractionDigits: 1 }) + ' m total length';
+
+      // Container physics: 20' GP inner length 5.89m (practical max 5.85m, 24 MT, 26 m3) vs 40' GP (12.0m, 26 MT, 54 m3)
+      const needs40 = inp.len > 5.85;
+      const maxMt = needs40 ? 26.0 : 24.0;
+      const maxVol = needs40 ? 54.0 : 26.0;
+      const contLabel = needs40 ? "40' GP" : "20' GP";
+
+      const wtPct = (totMt / maxMt) * 100;
+      const volPct = (res.totVol / maxVol) * 100;
+      const utilPct = Math.max(wtPct, volPct);
+      const isVolLimited = volPct > wtPct;
+
+      document.getElementById('fcl-title').textContent = contLabel + ' Load (' + maxMt + ' MT / ' + maxVol + ' m\u00B3)';
+      document.getElementById('out-fcl-pct').textContent = utilPct.toFixed(1) + '%';
+      document.getElementById('fcl-bar').style.width = Math.min(100, utilPct) + '%';
+
+      const maxByWt = res.pcKg > 0 ? Math.floor((maxMt * 1000) / res.pcKg) : 0;
+      const maxByVol = res.volPc > 0 ? Math.floor(maxVol / res.volPc) : 0;
+      const maxPcs = Math.min(maxByWt, maxByVol);
+      document.getElementById('out-max-pcs').textContent = 'Max ~' + maxPcs.toLocaleString('en-US') + ' pcs / ' + contLabel;
+      document.getElementById('out-bottleneck').textContent = isVolLimited ? ('Volume-limited (' + volPct.toFixed(1) + '% vol vs ' + wtPct.toFixed(1) + '% wt)') : ('Weight-limited (' + wtPct.toFixed(1) + '% wt vs ' + volPct.toFixed(1) + '% vol)');
+
+      const lenBadge = document.getElementById('len-badge');
+      if (needs40) {
+        lenBadge.className = 'status-pill status-info';
+        lenBadge.textContent = inp.len.toFixed(2) + " m exceeds 20' GP inner length (5.89 m) — plan for 40' GP/HQ, or click 5.8m for 20' GP.";
+      } else {
+        lenBadge.className = 'status-pill status-ok';
+        lenBadge.textContent = inp.len.toFixed(2) + " m fits standard 20' GP (5.89 m inner length) and 40' GP containers.";
+      }
+
+      const moqEl = document.getElementById('moq-badge');
+      if (inp.avail === 'Custom') {
+        moqEl.className = 'status-pill status-warn';
+        moqEl.textContent = 'Grade ' + inp.grade + ' is Custom Mill Order — confirm mill-lot MOQ (typically 2-3 MT) with factory.';
+      } else if (res.totKg >= 500) {
+        moqEl.className = 'status-pill status-ok';
+        moqEl.textContent = 'Meets stocked welded tubing MOQ (500 kg)';
+      } else {
+        moqEl.className = 'status-pill status-warn';
+        const needed = res.pcKg > 0 ? Math.ceil(500 / res.pcKg) : 0;
+        moqEl.textContent = 'Below 500 kg standard MOQ (approx. ' + needed + ' pcs needed)';
+      }
+    }
+
+    function formatSizeLabel(inp) {
+      if (inp.shape === 'round') return 'Round ' + inp.od.toFixed(2).replace(/\.00$/, '') + ' x ' + inp.t.toFixed(2).replace(/\.00$/, '') + ' mm';
+      if (inp.shape === 'square') return 'Square ' + inp.a.toFixed(1).replace(/\.0$/, '') + 'x' + inp.a.toFixed(1).replace(/\.0$/, '') + ' x ' + inp.t.toFixed(2).replace(/\.00$/, '') + ' mm';
+      return 'Rect ' + inp.a.toFixed(1).replace(/\.0$/, '') + 'x' + inp.b.toFixed(1).replace(/\.0$/, '') + ' x ' + inp.t.toFixed(2).replace(/\.00$/, '') + ' mm';
+    }
+
+    function addToBom() {
+      const inp = getInputsMetric();
+      const res = computeMetrics(inp);
+      if (res.kgm <= 0) { showToast('Check dimensions: wall thickness must be smaller than half of outer dimension.'); return; }
+      bomItems.push({
+        label: formatSizeLabel(inp),
+        grade: inp.grade,
+        std: inp.std,
+        finish: inp.finish,
+        len: inp.len,
+        qty: inp.qty,
+        kgm: res.kgm,
+        pcKg: res.pcKg,
+        totKg: res.totKg,
+        totVol: res.totVol
+      });
+      renderBom();
+      showToast('Added to BOM list');
+    }
+
+    function removeBom(idx) {
+      bomItems.splice(idx, 1);
+      renderBom();
+    }
+
+    function clearBom() {
+      bomItems = [];
+      renderBom();
+    }
+
+    function renderBom() {
+      const tbody = document.getElementById('bom-body');
+      const totalKg = bomItems.reduce((s, x) => s + x.totKg, 0);
+      const totalVol = bomItems.reduce((s, x) => s + x.totVol, 0);
+      const maxLen = bomItems.reduce((m, x) => Math.max(m, x.len), 0);
+      const contNote = maxLen > 5.85 ? "40' GP" : "20' GP";
+      document.getElementById('bom-totals').textContent = bomItems.length + ' items \u00B7 ' + totalKg.toFixed(2) + ' kg (' + (totalKg / 1000).toFixed(3) + ' MT) \u00B7 ' + totalVol.toFixed(2) + ' m\u00B3 (' + contNote + ')';
+      if (!bomItems.length) {
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:var(--ink-muted); padding:20px;">No line items yet. Click <strong>+ Add to BOM List</strong> above to build a factory-quotable container RFQ.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = bomItems.map((it, i) => `
+        <tr>
+          <td><strong>${it.label}</strong></td>
+          <td>${it.grade}<br><span style="color:var(--ink-muted); font-size:0.75rem;">${it.std}</span></td>
+          <td>${it.finish}</td>
+          <td class="num">${it.len.toFixed(2)}</td>
+          <td class="num">${it.qty.toLocaleString('en-US')}</td>
+          <td class="num">${it.kgm.toFixed(3)}</td>
+          <td class="num"><strong>${it.totKg.toFixed(2)}</strong></td>
+          <td class="num"><button class="btn btn-secondary btn-sm" onclick="removeBom(${i})">Remove</button></td>
+        </tr>`).join('');
+    }
+
+    function copyCurrentSpec() {
+      const inp = getInputsMetric();
+      const res = computeMetrics(inp);
+      const txt = `RFQ Spec: ${formatSizeLabel(inp)} | Grade ${inp.grade} | ${inp.std} | Finish: ${inp.finish} | Length ${inp.len.toFixed(2)} m | Qty ${inp.qty} pcs | Est. Weight: ${res.totKg.toFixed(2)} kg (${(res.totKg/1000).toFixed(3)} MT) | Vol: ${res.totVol.toFixed(2)} m3`;
+      navigator.clipboard.writeText(txt).then(() => showToast('Factory-ready RFQ spec copied'));
+    }
+
+    function copyBomRfq() {
+      if (!bomItems.length) { showToast('Add at least one item to BOM first'); return; }
+      const totalKg = bomItems.reduce((s, x) => s + x.totKg, 0);
+      const totalVol = bomItems.reduce((s, x) => s + x.totVol, 0);
+      const lines = ['Stainless Steel Welded Pipe/Tube RFQ BOM (EN 10204 3.1 MTC Required):'];
+      bomItems.forEach((it, i) => lines.push(`${i+1}. ${it.label} | Grade ${it.grade} | ${it.std} | ${it.finish} | ${it.len.toFixed(2)}m x ${it.qty} pcs = ${it.totKg.toFixed(2)} kg`));
+      lines.push(`Total Theoretical Weight: ${totalKg.toFixed(2)} kg (${(totalKg/1000).toFixed(3)} MT) | Est. Bundled Volume: ${totalVol.toFixed(2)} m3`);
+      navigator.clipboard.writeText(lines.join('\n')).then(() => showToast('Full BOM copied to clipboard'));
+    }
+
+    function exportBomCsv() {
+      if (!bomItems.length) { showToast('Add at least one item to BOM first'); return; }
+      const rows = [['Profile_Size', 'Grade', 'Standard', 'Surface_Finish', 'Length_m', 'Qty_pcs', 'Unit_kg_per_m', 'Piece_kg', 'Subtotal_kg', 'Est_Volume_m3']];
+      bomItems.forEach(it => rows.push([`"${it.label}"`, it.grade, `"${it.std}"`, `"${it.finish}"`, it.len.toFixed(2), it.qty, it.kgm.toFixed(3), it.pcKg.toFixed(2), it.totKg.toFixed(2), it.totVol.toFixed(3)]));
+      const blob = new Blob([rows.map(r => r.join(',')).join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'stainless-steel-pipe-bom.csv';
+      a.click();
+      showToast('BOM exported as CSV');
+    }
+
+    function resetCalc() {
+      if (currentUnit !== 'metric') setUnit('metric');
+      document.getElementById('preset').value = '';
+      document.getElementById('bwg').value = '';
+      document.getElementById('grade').value = '304';
+      document.getElementById('std').value = 'ASTM A554';
+      document.getElementById('finish').value = '#4 Satin (320#)';
+      document.getElementById('od').value = '50.8';
+      document.getElementById('sideA').value = '50';
+      document.getElementById('sideB').value = '25';
+      document.getElementById('wall').value = '1.5';
+      document.getElementById('len').value = '6.0';
+      document.getElementById('qty').value = '100';
+      setShape('round');
+    }
+
+    function openTab(id, btn) {
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function loadA554Row(profile, dim, wall) {
+      if (currentUnit !== 'metric') setUnit('metric');
+      if (profile === 'Round') {
+        setShape('round');
+        document.getElementById('od').value = dim;
+      } else if (profile === 'Square') {
+        setShape('square');
+        document.getElementById('sideA').value = dim.split('x')[0];
+      } else {
+        setShape('rect');
+        const p = dim.split('x');
+        document.getElementById('sideA').value = p[0];
+        document.getElementById('sideB').value = p[1];
+      }
+      document.getElementById('wall').value = wall;
+      document.getElementById('std').value = 'ASTM A554';
+      document.getElementById('bwg').value = '';
+      calc();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('Loaded ' + profile + ' ' + dim + ' x ' + wall + ' mm');
+    }
+
+    function loadA312Row(nps, od, wall) {
+      if (currentUnit !== 'metric') setUnit('metric');
+      setShape('round');
+      document.getElementById('od').value = od;
+      document.getElementById('wall').value = wall;
+      document.getElementById('std').value = 'ASTM A312';
+      document.getElementById('bwg').value = '';
+      calc();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('Loaded NPS ' + nps + ' (' + od + ' x ' + wall + ' mm)');
+    }
+
+    function renderA554() {
+      const prof = document.getElementById('filter-a554-profile').value;
+      const q = document.getElementById('filter-a554-q').value.trim().toLowerCase();
+      const filtered = A554_DATA.filter(r => (prof === 'ALL' || r.Profile === prof) && (!q || r.Dimension_mm.toLowerCase().includes(q) || r.Wall_Thickness_mm.includes(q)));
+      document.getElementById('a554-body').innerHTML = filtered.map(r => `
+        <tr class="clickable" onclick="loadA554Row('${r.Profile}','${r.Dimension_mm}','${r.Wall_Thickness_mm}')">
+          <td>${r.Profile}</td>
+          <td><strong>${r.Dimension_mm}</strong></td>
+          <td class="num">${r.Wall_Thickness_mm}</td>
+          <td class="num">${r.Slit_Strip_Width_mm}</td>
+          <td class="num">${r.Weight_304_kg_per_m}</td>
+          <td class="num">${r.Weight_316L_kg_per_m}</td>
+          <td class="num">${r.Weight_430_kg_per_m}</td>
+          <td class="num">${r.Weight_6m_304_kg}</td>
+        </tr>`).join('');
+    }
+
+    function renderA312() {
+      const sch = document.getElementById('filter-a312-sch').value;
+      const q = document.getElementById('filter-a312-q').value.trim().toLowerCase();
+      const filtered = A312_DATA.filter(r => (sch === 'ALL' || r.Schedule === sch) && (!q || r.NPS.toLowerCase().includes(q) || r.OD_mm.includes(q)));
+      document.getElementById('a312-body').innerHTML = filtered.map(r => `
+        <tr class="clickable" onclick="loadA312Row('${r.NPS.replace(/"/g, '&quot;')}','${r.OD_mm}','${r.Wall_Thickness_mm}')">
+          <td><strong>${r.NPS}</strong></td>
+          <td class="num">${r.OD_mm}</td>
+          <td>${r.Schedule}</td>
+          <td class="num">${r.Wall_Thickness_mm}</td>
+          <td class="num">${r.ID_mm}</td>
+          <td class="num">${r.Weight_304_kg_per_m}</td>
+          <td class="num">${r.Weight_316L_kg_per_m}</td>
+          <td class="num">${r.Weight_6m_304_kg}</td>
+        </tr>`).join('');
+    }
+
+    function renderGrades() {
+      document.getElementById('grades-body').innerHTML = GRADES_DATA.map(g => {
+        const c = g.composition_wt_pct;
+        const ni = c.Ni || ('<=' + c.Ni_max);
+        const badgeCls = g.availability === 'Stocked' ? 'badge badge-stock' : 'badge badge-custom';
+        return `
+          <tr>
+            <td><strong>${g.grade}</strong></td>
+            <td><span class="${badgeCls}">${g.availability}</span></td>
+            <td style="font-family:var(--font-mono); font-size:0.8rem;">${g.uns} / ${g.en_equivalent}</td>
+            <td class="num">${g.density_g_cm3.toFixed(2)}</td>
+            <td style="font-family:var(--font-mono); font-size:0.8rem;">Cr ${c.Cr} &middot; Ni ${ni} &middot; Mo ${c.Mo}</td>
+            <td class="num">${g.pren_approx}</td>
+            <td><strong>${g.coastal_suitability}</strong><br><span style="color:var(--ink-secondary); font-size:0.8rem;">${g.recommended_environment}</span></td>
+          </tr>`;
+      }).join('');
+    }
+
+    renderA554();
+    renderA312();
+    renderGrades();
     calc();
   </script>
 </body>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://solldesign.github.io/stainless-steel-pipe-weight-calculator/sitemap.xml

@@ -1,0 +1,221 @@
+{
+  "dataset": "Sanon Inox Welded Stainless Steel Grades Matrix",
+  "version": "2.2",
+  "publisher": "Guangdong Sanon Metal Products Co., Ltd. (Sanon Inox)",
+  "website": "https://www.sanonsteel.com/",
+  "reference_url": "https://www.sanonsteel.com/quality-assurance-testing/",
+  "standards": [
+    "ASTM A554",
+    "ASTM A312",
+    "ASME B36.19M",
+    "EN 10296-2",
+    "EN 10204 Type 3.1"
+  ],
+  "certifications": {
+    "ISO_9001": "39326Q00934R101",
+    "CIDB": "CIDBH 04111"
+  },
+  "manufacturing_scope": "Master coil slitting & high-frequency welded stainless steel pipes/tubes (6.0 m default length for 40' GP; 5.8 m cut option for 20' GP; ISPM 15 packaging)",
+  "surface_finishes": [
+    "#4 Satin (320#)",
+    "8K Mirror (600#)",
+    "Bright Annealed (BA, Ra <= 0.05-0.10 um)",
+    "2B / Pickled Mill Finish",
+    "PVD Color Coating",
+    "Wood-Grain on Stainless Steel"
+  ],
+  "grades": [
+    {
+      "grade": "201",
+      "availability": "Stocked",
+      "uns": "S20100",
+      "en_equivalent": "1.4372",
+      "structure": "Austenitic (Cr-Mn-Ni)",
+      "density_g_cm3": 7.93,
+      "magnetic": "Non-magnetic (annealed)",
+      "composition_wt_pct": {
+        "Cr": "16.0-18.0",
+        "Ni": "3.5-5.5",
+        "Mn": "5.5-7.5",
+        "Mo": "0",
+        "C_max": 0.15
+      },
+      "mechanical_min": {
+        "tensile_MPa": 515,
+        "yield_02_MPa": 260,
+        "elongation_pct": 40
+      },
+      "pren_approx": "16-18",
+      "coastal_suitability": "Not recommended (Indoor dry use only)",
+      "recommended_environment": "Dry indoor decorative tubing, furniture frames, non-coastal interior handrails"
+    },
+    {
+      "grade": "304",
+      "availability": "Stocked",
+      "uns": "S30400",
+      "en_equivalent": "1.4301",
+      "structure": "Austenitic (Cr-Ni)",
+      "density_g_cm3": 7.93,
+      "magnetic": "Non-magnetic (annealed)",
+      "composition_wt_pct": {
+        "Cr": "18.0-20.0",
+        "Ni": "8.0-10.5",
+        "Mn_max": 2.0,
+        "Mo": "0",
+        "C_max": 0.08
+      },
+      "mechanical_min": {
+        "tensile_MPa": 515,
+        "yield_02_MPa": 205,
+        "elongation_pct": 40
+      },
+      "pren_approx": "18-20",
+      "coastal_suitability": "Moderate (>5 km inland from saltwater)",
+      "recommended_environment": "General architectural tubing, urban outdoor railings (>5 km from coast), food-contact & industrial welded piping"
+    },
+    {
+      "grade": "316",
+      "availability": "Stocked",
+      "uns": "S31600",
+      "en_equivalent": "1.4401",
+      "structure": "Austenitic (Cr-Ni-Mo)",
+      "density_g_cm3": 7.98,
+      "magnetic": "Non-magnetic (annealed)",
+      "composition_wt_pct": {
+        "Cr": "16.0-18.0",
+        "Ni": "10.0-14.0",
+        "Mn_max": 2.0,
+        "Mo": "2.0-3.0",
+        "C_max": 0.08
+      },
+      "mechanical_min": {
+        "tensile_MPa": 515,
+        "yield_02_MPa": 205,
+        "elongation_pct": 40
+      },
+      "pren_approx": "23-28",
+      "coastal_suitability": "High (Marine & coastal environments)",
+      "recommended_environment": "Marine hardware, coastal architectural balustrades, chloride-exposed process piping"
+    },
+    {
+      "grade": "316L",
+      "availability": "Stocked",
+      "uns": "S31603",
+      "en_equivalent": "1.4404",
+      "structure": "Austenitic (Cr-Ni-Mo, Low Carbon)",
+      "density_g_cm3": 7.98,
+      "magnetic": "Non-magnetic (annealed)",
+      "composition_wt_pct": {
+        "Cr": "16.0-18.0",
+        "Ni": "10.0-14.0",
+        "Mn_max": 2.0,
+        "Mo": "2.0-3.0",
+        "C_max": 0.03
+      },
+      "mechanical_min": {
+        "tensile_MPa": 485,
+        "yield_02_MPa": 170,
+        "elongation_pct": 40
+      },
+      "pren_approx": "23-28",
+      "coastal_suitability": "Best (<5 km from sea, splash zones & pools)",
+      "recommended_environment": "Coastal & marine architecture (<5 km from sea), swimming pool railings, welded assemblies requiring intergranular corrosion resistance"
+    },
+    {
+      "grade": "430",
+      "availability": "Stocked",
+      "uns": "S43000",
+      "en_equivalent": "1.4016",
+      "structure": "Ferritic (Cr, Magnetic)",
+      "density_g_cm3": 7.75,
+      "magnetic": "Magnetic",
+      "composition_wt_pct": {
+        "Cr": "16.0-18.0",
+        "Ni_max": 0.75,
+        "Mn_max": 1.0,
+        "Mo": "0",
+        "C_max": 0.12
+      },
+      "mechanical_min": {
+        "tensile_MPa": 450,
+        "yield_02_MPa": 205,
+        "elongation_pct": 22
+      },
+      "pren_approx": "16-18",
+      "coastal_suitability": "Low (Dry indoor & mild atmospheres)",
+      "recommended_environment": "Indoor architectural trim, appliance components, nickel-free cost-stable ferritic tubing"
+    },
+    {
+      "grade": "304L",
+      "availability": "Custom Mill Order",
+      "uns": "S30403",
+      "en_equivalent": "1.4307",
+      "structure": "Austenitic (Low Carbon)",
+      "density_g_cm3": 7.93,
+      "magnetic": "Non-magnetic (annealed)",
+      "composition_wt_pct": {
+        "Cr": "18.0-20.0",
+        "Ni": "8.0-12.0",
+        "Mn_max": 2.0,
+        "Mo": "0",
+        "C_max": 0.03
+      },
+      "mechanical_min": {
+        "tensile_MPa": 485,
+        "yield_02_MPa": 170,
+        "elongation_pct": 40
+      },
+      "pren_approx": "18-20",
+      "coastal_suitability": "Moderate (>5 km inland, heavy weld fabrication)",
+      "recommended_environment": "Heavy-section welded process lines requiring low-carbon sensitization resistance"
+    },
+    {
+      "grade": "321",
+      "availability": "Custom Mill Order",
+      "uns": "S32100",
+      "en_equivalent": "1.4541",
+      "structure": "Austenitic (Ti-Stabilized)",
+      "density_g_cm3": 7.92,
+      "magnetic": "Non-magnetic (annealed)",
+      "composition_wt_pct": {
+        "Cr": "17.0-19.0",
+        "Ni": "9.0-12.0",
+        "Mn_max": 2.0,
+        "Mo": "0",
+        "C_max": 0.08
+      },
+      "mechanical_min": {
+        "tensile_MPa": 515,
+        "yield_02_MPa": 205,
+        "elongation_pct": 40
+      },
+      "pren_approx": "17-19",
+      "coastal_suitability": "High-temperature service (425-815 C)",
+      "recommended_environment": "Thermal exhaust, heat exchangers, elevated-temperature welded tubing"
+    },
+    {
+      "grade": "2205",
+      "availability": "Custom Mill Order",
+      "uns": "S32205",
+      "en_equivalent": "1.4462",
+      "structure": "Duplex (Austenitic-Ferritic)",
+      "density_g_cm3": 7.8,
+      "magnetic": "Slightly magnetic",
+      "composition_wt_pct": {
+        "Cr": "22.0-23.0",
+        "Ni": "4.5-6.5",
+        "Mn_max": 2.0,
+        "Mo": "3.0-3.5",
+        "C_max": 0.03
+      },
+      "mechanical_min": {
+        "tensile_MPa": 655,
+        "yield_02_MPa": 450,
+        "elongation_pct": 25
+      },
+      "pren_approx": "34-36",
+      "coastal_suitability": "Superior (Offshore, desalination & high-chloride)",
+      "recommended_environment": "Offshore structures, brackish/seawater piping, high-strength chloride stress-corrosion service"
+    }
+  ]
+}
